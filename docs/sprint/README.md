@@ -21,7 +21,7 @@ Status per 14 Desember 2026.
 | 15 | Notification & Reporting | Selesai |
 | 16 | Public Website & UI Polish | Selesai |
 | 17 | Security & QA | Selesai |
-| 18 | Deployment & Documentation | Sebagian (Docker baseline, docs) |
+| 18 | Deployment & Documentation | Sebagian (konfigurasi Docker siap; runtime Docker belum dapat diuji di mesin ini) |
 | 19 | Research Idea Bank | Selesai |
 | 20 | Research Proposal Builder | Sebagian (13 bagian, pengajuan, review; ekspor belum) |
 | 21 | BRIN Reference Hub | Sebagian |

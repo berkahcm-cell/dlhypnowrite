@@ -12,7 +12,7 @@ Pengujian menggunakan SQLite in-memory yang dikonfigurasi di `phpunit.xml`. Seti
 
 ## 2. Cakupan Saat Ini
 
-**58 test lulus, 234 assertion.**
+**61 test lulus, 258 assertion.**
 
 | Berkas | Yang diuji |
 |---|---|
@@ -29,6 +29,8 @@ Pengujian menggunakan SQLite in-memory yang dikonfigurasi di `phpunit.xml`. Seti
 | `SecurityTest` | Header keamanan/CSP, redirect guest, akses peran, audit login/logout/gagal, rate limit, download privat, audit log admin |
 | `BackupTest` | Backup ZIP, manifest/checksum, restore check, restore aman tanpa force, restore paksa database SQLite |
 | `ProfilePhotoTest` | Unggah/ganti/hapus foto, validasi file, layanan URL avatar, URL avatar Filament |
+| `AdminCommandTest` | Pembuatan administrator produksi, validasi email, dan kata sandi minimum |
+| `DeploymentConfigTest` | Stage Docker, healthcheck, batas upload PHP, Predis, trusted proxy, `.dockerignore`, reverse proxy TLS |
 
 ## 3. Matriks QA Manual
 

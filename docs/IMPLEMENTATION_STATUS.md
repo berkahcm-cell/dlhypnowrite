@@ -41,7 +41,7 @@ Fondasi aplikasi dan vertical slice utama sudah berjalan. Ini **bukan** implemen
 | Device management | Selesai | Registrasi dan pencabutan |
 | Public website | Selesai | Home, profil, program, galeri, PWA guide, kontak |
 | Keamanan | Selesai | Security headers, CSP produksi, CSRF, rate limit, otorisasi relasi, audit log, backup/restore; 2FA opsional belum |
-| Docker | Baseline | Belum dijalankan di mesin ini |
+| Docker | Siap (belum diuji runtime) | Stage assets/vendor/web/app, Nginx mandiri, PHP limits, GD, Predis, healthcheck, trusted proxies; build belum dijalankan karena Docker tidak tersedia di mesin ini |
 
 ## Rute Utama
 

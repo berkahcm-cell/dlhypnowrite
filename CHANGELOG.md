@@ -2,6 +2,29 @@
 
 Semua perubahan penting pada dlhypnowrite dicatat di sini.
 
+## [0.6.0] — 2026-12-15
+
+### Added
+
+- Docker multi-stage dengan stage terpisah `assets`, `vendor`, `web`, dan `app`.
+- Service `web` berbasis image Nginx sendiri yang membawa aset publik hasil build; tidak lagi bergantung pada mount direktori `public` dari host.
+- Konfigurasi PHP produksi: `upload_max_filesize=25M`, `post_max_size=30M`, `memory_limit=256M`, timezone Asia/Jakarta, dan opcache.
+- Ekstensi GD (PNG/JPEG/WebP/freetype) pada image PHP agar memenuhi kebutuhan platform produksi.
+- `predis/predis` dan `REDIS_CLIENT=predis` untuk cache/queue Redis tanpa ekstensi phpredis.
+- Dukungan `TRUSTED_PROXIES`, `WEB_BIND`, dan `WEB_PORT` untuk deployment di belakang reverse proxy TLS.
+- Healthcheck service web ke `/up`, contoh konfigurasi reverse proxy Nginx TLS, dan command `dlhw:create-admin` untuk membuat administrator produksi tanpa menjalankan seeder demo.
+- Pengujian command administrator, konfigurasi deployment, dan validasi YAML Docker Compose.
+
+### Changed
+
+- Dokumentasi deployment diperbarui untuk build image, pembuatan APP_KEY, HTTPS, backup, dan update.
+- Total pengujian menjadi 61 test (258 assertion).
+
+### Known Limitations
+
+- Docker belum dapat dibangun/dijalankan di mesin pengembangan ini karena Docker dan WSL tidak tersedia; verifikasi runtime tetap diperlukan di VPS/staging.
+- Sertifikat TLS dan domain nyata belum dikonfigurasi.
+
 ## [0.5.0] — 2026-12-15
 
 ### Added
