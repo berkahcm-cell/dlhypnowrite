@@ -1,0 +1,126 @@
+# Changelog
+
+Semua perubahan penting pada dlhypnowrite dicatat di sini.
+
+## [0.5.0] — 2026-12-15
+
+### Added
+
+- Foto profil untuk seluruh pengguna: unggah, ganti, dan hapus melalui halaman Profil.
+- Validasi gambar JPG/PNG/WebP, maksimal 2 MB, dimensi maksimal 3000 × 3000 piksel.
+- `AvatarController` dan rute publik `/avatars/{user}` untuk menyajikan foto profil dengan aman.
+- Komponen Blade `x-user-avatar` yang menampilkan foto atau inisial secara otomatis.
+- Avatar foto di topbar, sidebar, dashboard, tugas, diskusi, portofolio publik, proyek penelitian, dan panel admin Filament (`HasAvatar`).
+- Pengujian unggah/ganti/hapus foto, validasi file, URL avatar, dan URL avatar Filament.
+
+### Changed
+
+- Halaman Profil menampilkan pratinjau foto dan formulir unggah/hapus terpisah dari formulir biodata.
+- Total pengujian menjadi 58 test (234 assertion).
+
+## [0.4.0] — 2026-12-15
+
+### Added
+
+- Security headers dengan Content-Security-Policy untuk halaman frontend (enforced di produksi, report-only di lokal; panel admin Filament dikecualikan).
+- Audit log untuk login berhasil, logout, dan login gagal tanpa menyimpan kata sandi.
+- Resource Filament **Audit Log** read-only dengan filter peristiwa dan pengguna.
+- `dlhw:backup` untuk membuat arsip ZIP database + storage dengan manifest dan checksum SHA-256.
+- `dlhw:restore --check` untuk verifikasi integritas dan `dlhw:restore --force` untuk pemulihan dengan salinan pengaman database.
+- Backup harian otomatis pukul 02.00 WIB melalui scheduler.
+- Dukungan `pg_dump`/`psql` pada image Docker melalui `postgresql-client`.
+- Pengujian keamanan akses, rate limit, audit login, download privat, header CSP, backup, dan restore.
+
+### Changed
+
+- Sprint 17 — Security & QA dinyatakan selesai.
+- Total pengujian menjadi 53 test (215 assertion).
+- Dokumentasi keamanan, deployment, pengujian, dan status diperbarui.
+
+### Known Limitations
+
+- 2FA belum tersedia; tetap menjadi backlog keamanan.
+- Backup belum memiliki retensi otomatis/offsite; atur pembersihan dan penyalinan eksternal di VPS.
+- Uji penetrasi independen belum dilakukan.
+
+## [0.3.0] — 2026-12-15
+
+### Added
+
+- Tabel `notifications` dan kolom preferensi notifikasi pada `users`.
+- Notifikasi in-app dan email untuk materi terbit, tugas baru, nilai/permintaan revisi, quiz baru, balasan diskusi, review ide penelitian, dan review proposal.
+- Observer model untuk menerbitkan notifikasi saat status berubah.
+- Pengingat tenggat tugas melalui `notifications:send-deadline-reminders` dan scheduler harian 07.00 WIB.
+- Pusat notifikasi `/notifications`, lencana belum dibaca di topbar, tandai satu/semua dibaca.
+- Halaman preferensi kategori dan email `/notifications/preferences`.
+- Notifikasi demo pada seeder.
+- Pengujian observer, preferensi, isolasi notifikasi, dan pengingat tenggat.
+
+### Changed
+
+- Sprint 15 — Notification & Reporting dinyatakan selesai.
+- Total pengujian menjadi 44 test (153 assertion).
+- Sidebar dan menu pengguna menampilkan akses ke notifikasi dan preferensinya.
+
+### Known Limitations
+
+- Web Push VAPID penuh dan pengiriman push ke perangkat masih menjadi bagian Sprint 29.
+- Pengiriman email masih sinkron; antrean dan digest untuk volume besar belum tersedia.
+
+## [0.2.0] — 2026-12-15
+
+### Added
+
+- Modul **Quiz & Evaluation**: pilihan ganda, benar/salah, jawaban singkat, timer, batas percobaan, penilaian otomatis, pembahasan jawaban, dan rekap hasil per mahasiswa.
+- Halaman pengerjaan quiz untuk mahasiswa dan halaman rekap hasil untuk dosen.
+- Resource Filament **Quiz** dan **Bank Soal Quiz**.
+- Layanan **ReportService** untuk laporan akademik, penelitian & inovasi, dan PWA.
+- Layanan **ReportExporter** untuk PDF (dompdf), Excel (PhpSpreadsheet), dan CSV.
+- Halaman laporan dengan filter kelas, tab, ringkasan, dan ekspor.
+- Ekspor rekap hasil quiz ke PDF, Excel, dan CSV.
+- Tautan "Laporan & Analitik" di sidebar dan panel admin.
+- Pengujian quiz, timer, batas percobaan, isolasi attempt, akses laporan, dan ekspor tiga format.
+
+### Changed
+
+- Menambah dependensi `barryvdh/laravel-dompdf` dan `phpoffice/phpspreadsheet`.
+- Menambah `APP_VERSION` dan pembacaan versi aplikasi di laporan PWA.
+- Sel ekspor disanitasi terhadap formula injection.
+- Total pengujian menjadi 36 test (128 assertion).
+
+### Known Limitations
+
+- Notifikasi in-app/email dan Web Push VAPID penuh belum diimplementasikan.
+- Ekspor proposal penelitian DOCX/PDF belum tersedia.
+- Sinkronisasi offline masih satu arah melalui localStorage.
+
+## [0.1.0] — 2026-12-14
+
+### Added
+
+- Fondasi Laravel 12 + Filament 4 + Bootstrap 5 + Vite.
+- Skema akademik, pembelajaran, tugas, refleksi, portofolio, riset, dan PWA.
+- Model, relasi, enum status, dan data demo lengkap.
+- Autentikasi session, rate limiting login, role dosen/mahasiswa/admin, dan akun nonaktif.
+- Dashboard dosen, mahasiswa, dan administrator.
+- Mata kuliah, kelas, materi, progres baca, diskusi, refleksi, portofolio.
+- Tugas menulis, pengumpulan, version history, penilaian, revisi, dan feedback.
+- Hypno-Literacy dengan 4 audio demo dan riwayat pemutaran.
+- Research Idea Bank, review dosen, proyek penelitian, referensi, dan publikasi.
+- Research Proposal Builder 13 bagian dengan autosave lokal, pengajuan, dan review dosen.
+- Panel Filament: pengguna, mata kuliah, kelas, materi, tugas, submission, ide riset, proyek, publikasi.
+- PWA: manifest, ikon, service worker, offline fallback, install prompt, registrasi perangkat, sync log.
+- Halaman publik: home, profil, program, galeri, panduan PWA, kontak.
+- Security headers, private file download, dan isolasi draft lokal saat logout.
+- 26 automated tests.
+- Dokumentasi arsitektur, database, keamanan, pengujian, deployment, PWA, UI/UX, dan panduan pengguna.
+- Dockerfile, docker-compose, dan konfigurasi Nginx baseline.
+
+### Known Limitations
+
+- Quiz, proposal builder, innovation/opportunity center, dan laporan belum tersedia.
+- Push notification belum terhubung ke VAPID dan queue.
+- Sinkronisasi offline masih satu arah melalui localStorage.
+- Docker belum diuji pada lingkungan ini.
+- Beberapa resource riset baru tersedia sebagai model/seed, belum memiliki UI penuh.
+- `composer audit` masih melaporkan advisory pada `laravel/pint` (dev-only) karena perbaikan mensyaratkan PHP 8.3; produksi tidak memasang dependensi dev.

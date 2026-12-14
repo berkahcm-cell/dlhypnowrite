@@ -1,0 +1,856 @@
+import pypandoc
+
+prd = r"""# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# dlhypnowrite – Dr Mimin Sahmini
+
+**Digital Learning, Hypno-Literacy, Creative Writing, Research, Innovation & Progressive Web App Platform**
+
+| Informasi | Keterangan |
+|---|---|
+| Nama Produk | dlhypnowrite – Dr Mimin Sahmini |
+| Versi | 2.1 Final |
+| Status | Baseline Pengembangan |
+| Tanggal | 14 Desember 2026 |
+| Backend | Laravel 12 |
+| Admin Panel | Filament |
+| Frontend | Bootstrap 5 |
+| Database | PostgreSQL |
+| Arsitektur | Modular Monolith |
+| PWA | Installable, Offline Learning, Push Notification |
+| Development | OpenCode |
+| Deployment | Docker + VPS |
+| Roadmap | 29 Sprint |
+
+**Tagline: Learn • Focus • Create • Research • Innovate**
+
+---
+
+# 1. Pendahuluan
+
+## 1.1 Latar Belakang
+dlhypnowrite dikembangkan sebagai platform digital terintegrasi untuk mendukung pembelajaran, literasi, kreativitas menulis, penelitian, dan inovasi. Platform menggabungkan Learning Management System (LMS), Hypno-Literacy, Creative Writing, serta BRIN Research & Innovation Center. Kemampuan Progressive Web App (PWA) memungkinkan pengguna memasang aplikasi, mengakses materi terpilih secara offline, menyimpan draft lokal, dan menerima notifikasi pada perangkat yang mendukung.
+
+## 1.2 Visi
+Menjadi platform pembelajaran digital yang mengintegrasikan literasi, kreativitas, penelitian, inovasi, dan teknologi untuk menghasilkan pembelajar yang produktif, kritis, dan kreatif.
+
+## 1.3 Misi
+1. Menyediakan lingkungan pembelajaran digital interaktif.
+2. Meningkatkan kemampuan literasi dan kreativitas menulis.
+3. Mendukung kesiapan belajar melalui konten hypno-literacy.
+4. Mengembangkan keterampilan penelitian mahasiswa.
+5. Memfasilitasi pengembangan karya ilmiah, publikasi, dan inovasi.
+6. Menyediakan akses pembelajaran yang fleksibel melalui PWA.
+
+# 2. Tujuan dan Sasaran Pengguna
+
+## 2.1 Tujuan
+- Membangun LMS untuk dosen dan mahasiswa.
+- Mengelola materi, kelas, diskusi, tugas, penilaian, refleksi, dan portofolio.
+- Mengembangkan kemampuan creative writing dan penelitian.
+- Mengelola ide, proposal, proyek, data, publikasi, dan inovasi.
+- Mendukung akses materi dan draft secara offline.
+- Menyediakan notifikasi dan sinkronisasi lintas perangkat.
+
+## 2.2 Sasaran Pengguna
+| Pengguna | Hak dan tanggung jawab utama |
+|---|---|
+| Dosen | Pengelola utama pembelajaran, kelas, penilaian, penelitian, dan inovasi |
+| Mahasiswa | Peserta pembelajaran dan kontributor karya/penelitian sesuai izin |
+| Pengunjung | Mengakses halaman dan karya yang dipublikasikan |
+| Administrator teknis | Mengelola infrastruktur, konfigurasi, backup, dan monitoring |
+
+Model awal adalah **single lecturer**: satu dosen menjadi pemilik/pengelola utama dan dapat membuat banyak mata kuliah, kelas, kelompok mahasiswa, serta proyek. Versi awal bukan sistem multi-tenant.
+
+# 3. Pilar Produk
+
+1. **Digital Learning** – LMS, materi, kelas, tugas, diskusi, evaluasi, dan portofolio.
+2. **Hypno-Literacy** – audio relaksasi, instrumental, fokus, persiapan belajar/menulis, dan playlist.
+3. **Creative Writing** – latihan menulis, editor, draft, pengumpulan, revisi, dan portofolio.
+4. **Research** – pengembangan ide, proposal, referensi, proyek, dataset, dan publikasi.
+5. **Innovation** – ide solusi, prototipe, pengujian, dokumentasi, dan HKI.
+6. **PWA** – kemampuan lintas perangkat, instalasi, offline, sinkronisasi, dan push notification sebagai kapabilitas lintas modul, bukan pilar pembelajaran terpisah.
+
+# 4. Ruang Lingkup Fungsional
+
+## 4.1 Dashboard
+**Dashboard dosen** menampilkan jumlah mata kuliah, kelas, mahasiswa, materi, tugas yang belum dinilai, diskusi, refleksi, proyek penelitian, proposal, publikasi, dan inovasi.
+
+**Dashboard mahasiswa** menampilkan mata kuliah, materi terbaru, deadline tugas, progres belajar, diskusi, hypno-literacy, nilai, feedback, ide/proyek penelitian, dan portofolio.
+
+## 4.2 Academic Management
+- Tahun akademik.
+- Mata kuliah.
+- Kelas dan kelompok.
+- Data mahasiswa.
+- Enrollment/registrasi.
+- Impor data.
+- Jadwal pembelajaran.
+
+## 4.3 Learning Materials
+- CRUD materi, kategori, dan tag.
+- Unggah PDF, DOC/DOCX, PPT/PPTX, XLS/XLSX, audio, video, gambar, dan tautan.
+- Thumbnail, deskripsi, dan lampiran.
+- Draft/published dan jadwal publikasi.
+- Progres baca/akses dan riwayat.
+
+## 4.4 Hypno-Literacy
+- Manajemen audio relaksasi, instrumental, fokus, dan persiapan menulis.
+- Kategori dan playlist.
+- Audio player dan riwayat pemutaran.
+- Evaluasi pengalaman belajar.
+- Partisipasi sukarela.
+- Modul bersifat edukatif, bukan terapi atau layanan pengobatan.
+
+## 4.5 Discussion Forum
+- Topik dan thread per kelas.
+- Komentar dan balasan.
+- Like/apresiasi.
+- Lampiran.
+- Moderasi dosen.
+- Riwayat diskusi.
+
+## 4.6 Writing Assignment
+- Pembuatan tugas, instruksi, jenis karya, deadline, dan lampiran.
+- Rich text editor.
+- Autosave dan draft.
+- Pengumpulan, revisi, dan version history.
+- Status: Draft, Submitted, Reviewed, Revision Requested, Resubmitted, Graded.
+
+Jenis karya: esai, cerpen, puisi, artikel, opini, narasi, refleksi, dan karya ilmiah.
+
+## 4.7 Assessment & Feedback
+- Rubrik yang dapat dikonfigurasi.
+- Skor per kriteria.
+- Komentar dan feedback.
+- Permintaan revisi.
+- Rekap nilai.
+- Ekspor PDF/Excel.
+
+Contoh bobot awal: orisinalitas 20%, kreativitas 20%, struktur 20%, bahasa 20%, kedalaman isi 20%. Dosen dapat mengubah bobot.
+
+## 4.8 Learning Reflection
+- Refleksi harian/pertemuan.
+- Prompt dan pertanyaan refleksi.
+- Catatan pengalaman dan kesulitan belajar.
+- Komentar dosen.
+- Riwayat refleksi.
+- Privat secara default; berbagi memerlukan persetujuan eksplisit.
+
+## 4.9 Student Portfolio
+- Kategori, judul, deskripsi, cover, file, dan tanggal.
+- Status privat/publik.
+- Karya unggulan.
+- Moderasi dosen.
+- Publikasi hanya dengan persetujuan mahasiswa; hak cipta tetap pada pemilik karya.
+
+## 4.10 Quiz & Evaluation
+- Pilihan ganda, benar/salah, dan jawaban singkat.
+- Pre-test/post-test.
+- Timer, batas percobaan, dan penilaian otomatis untuk tipe soal yang mendukung.
+- Rekap hasil.
+
+# 5. BRIN Research & Innovation Center
+
+Modul ini merupakan pusat pengembangan penelitian dan inovasi pada platform, bukan sistem resmi BRIN.
+
+## 5.1 Research Idea Bank
+Mencatat judul, latar belakang, identifikasi masalah, rumusan masalah, tujuan, manfaat, novelty, kata kunci, bidang ilmu, status, dan feedback dosen. Status: Draft, Submitted, Reviewed, Approved, Developed, Archived.
+
+## 5.2 Research Proposal Builder
+- Template dan editor proposal.
+- Bab/subbab, autosave, lampiran, referensi, review, dan revisi.
+- Ekspor DOCX/PDF.
+- Struktur: judul, abstrak, latar belakang, identifikasi/rumusan masalah, tujuan, manfaat, tinjauan pustaka, kerangka pemikiran, metodologi, jadwal, anggaran, daftar pustaka, lampiran.
+
+## 5.3 BRIN Research Reference Hub
+- Direktori dan pencarian sumber publik.
+- Metadata: judul, penulis, tahun, penerbit/jurnal, DOI, kata kunci, URL, dan catatan.
+- Daftar pustaka dan kategori referensi.
+- Sumber rujukan awal:
+  - https://brin.go.id/
+  - https://rin.brin.go.id/
+  - https://karya.brin.go.id/
+  - https://data.brin.go.id/
+
+Tahap awal menggunakan tautan dan input metadata. Integrasi API hanya jika tersedia dan diizinkan. Dilarang melakukan scraping tanpa izin, mengklaim sebagai aplikasi resmi BRIN, atau mengasumsikan akses database internal BRIN. Catat sumber dan tanggal pengambilan data serta patuhi lisensi/hak cipta.
+
+## 5.4 Research Project Management
+- Proyek dan kode proyek.
+- Ketua dan anggota.
+- Deskripsi, bidang ilmu, pendanaan, tanggal mulai/target selesai.
+- Tugas, timeline, milestone, monitoring, laporan kemajuan, dan laporan akhir.
+- Status: Planning, Proposed, Approved, In Progress, Review, Completed, Archived.
+
+## 5.5 Research Data Repository
+- Dataset dan file penelitian.
+- Metadata, sumber, tahun/metode pengumpulan, lisensi, versi, dan dokumentasi.
+- Akses Private, Restricted, atau Public.
+- Data pribadi/sensitif tidak boleh dipublikasikan tanpa dasar dan persetujuan yang sesuai.
+
+## 5.6 Scientific Publication Center
+- Artikel jurnal, prosiding, buku, book chapter, laporan, dan manuskrip.
+- Penulis, afiliasi, abstrak, kata kunci, referensi, DOI, jurnal, file, dan status.
+- Status: Draft, Writing, Internal Review, Submitted, Revision, Accepted, Published.
+
+## 5.7 Innovation & Invention Center
+- Ide inovasi, masalah, solusi, tujuan, target pengguna.
+- Desain, prototipe, foto/video, pengujian, dokumentasi.
+- Potensi implementasi/komersialisasi dan catatan HKI.
+- Status: Idea, Concept, Prototype, Testing, Validation, Implemented.
+
+## 5.8 Research Opportunity & Collaboration
+- Pendanaan/hibah, kompetisi, seminar, workshop, call for papers, dan kolaborasi.
+- Persyaratan, deadline, sumber URL, kategori, bookmark, dan pengingat.
+- Informasi wajib mencantumkan sumber dan tanggal pembaruan serta diverifikasi sebelum dipublikasikan.
+
+## 5.9 Research Activity Log
+Mencatat aktivitas proyek, perubahan proposal, upload dataset, revisi, penilaian, publikasi, pelaku, dan waktu aktivitas.
+
+# 6. Progressive Web App (PWA)
+
+## 6.1 Target
+Android, iOS/iPadOS, Windows, macOS, tablet, dan desktop melalui browser yang mendukung.
+
+## 6.2 Installability
+- Web App Manifest, nama aplikasi, short name, ikon, theme/background color.
+- Splash screen dan standalone display.
+- Install prompt bila didukung.
+- Panduan Add to Home Screen untuk platform yang tidak menyediakan prompt.
+- Notifikasi pembaruan versi.
+
+## 6.3 Service Worker dan Cache
+- Service Worker, Cache Storage, cache versioning, update, dan invalidation.
+- Static assets: Cache First dengan pembaruan versi.
+- Halaman publik: Network First dengan fallback cache.
+- Materi yang sengaja diunduh: penyimpanan lokal dengan kontrol akses.
+- Data dinamis/privat: Network Only atau strategi aman yang terisolasi per akun.
+- Offline fallback.
+
+## 6.4 Offline Learning
+- Membaca materi teks yang tersimpan.
+- Membaca PDF yang diunduh.
+- Mengakses catatan dan draft lokal.
+- Menyimpan progres sementara.
+- Melihat informasi kelas yang telah dimuat.
+- Indikator online/offline dan status sinkronisasi.
+
+Pengumpulan tugas resmi, perubahan nilai, dan transaksi server tidak dianggap berhasil sebelum server mengonfirmasi.
+
+## 6.5 Offline Writing & Sync
+- Editor tulisan offline.
+- Autosave ke IndexedDB.
+- Draft queue dan retry.
+- Sinkronisasi ketika online atau aplikasi dibuka kembali.
+- Pemeriksaan versi server.
+- Conflict resolution dengan pilihan pengguna.
+- Sync logs dan pemulihan draft.
+
+Tidak boleh menimpa atau menghapus karya akibat konflik secara diam-diam. Background Sync hanya digunakan pada browser yang mendukung; sediakan fallback sinkronisasi saat aplikasi aktif.
+
+## 6.6 Push Notification
+Teknologi: Web Push API, Service Worker, VAPID, Laravel Notification, dan Laravel Queue.
+
+Jenis notifikasi: materi baru, tugas, deadline, feedback, balasan diskusi, permintaan revisi proposal, milestone, status publikasi, dan peluang penelitian.
+
+Memerlukan persetujuan pengguna dan bergantung pada dukungan browser/OS, izin, serta konektivitas. Sediakan notifikasi in-app sebagai fallback.
+
+## 6.7 Device Management
+- Registrasi beberapa perangkat per akun.
+- Metadata browser/perangkat.
+- Push subscription per perangkat.
+- Status aktif dan waktu registrasi.
+- Penghapusan perangkat dan pencabutan izin notifikasi.
+
+## 6.8 Offline Security
+- Cache privat tidak boleh dibagikan antar akun.
+- Logout menghapus atau mengunci data sensitif lokal sesuai kebijakan.
+- File offline mengikuti kontrol akses.
+- Subscription disimpan aman.
+- Pengguna dapat menghapus materi offline.
+- Data lokal bukan data server yang sah sebelum sinkronisasi sukses.
+
+# 7. AI Writing Assistant – Future Development
+
+Tidak termasuk MVP maupun 29 sprint baseline. Rencana lanjutan: generator ide, outline, perbaikan paragraf, grammar assistance, creative writing coach, proposal assistant, reference assistant, methodology assistant, academic writing coach, dan research analysis assistant.
+
+AI hanya alat bantu. Pengguna bertanggung jawab atas karya; referensi/DOI wajib diverifikasi; penggunaan AI harus transparan; data privat tidak dikirim ke layanan eksternal tanpa dasar pemrosesan yang sesuai.
+
+# 8. Role & Access Control
+
+## Dosen
+Mengelola akademik, kelas, mahasiswa, materi, hypno-literacy, diskusi, tugas, penilaian, refleksi, portofolio, quiz, penelitian, publikasi, inovasi, dan laporan.
+
+## Mahasiswa
+Mengakses kelas/materi, mengikuti aktivitas, mengumpulkan tugas, melihat nilai/feedback, membuat refleksi dan portofolio, serta mengelola ide/proposal/proyek/data/karya sesuai hak akses.
+
+## Administrator Teknis
+Mengelola konfigurasi, infrastruktur, monitoring, backup, dan akun teknis. Hak teknis tidak otomatis memberi izin membaca konten privat tanpa otorisasi yang sah.
+
+## Pengunjung
+Mengakses halaman publik, profil, program, artikel, karya yang disetujui, dan kontak.
+
+# 9. Struktur Menu
+
+## Dashboard Dosen
+- Dashboard.
+- Akademik: Tahun Akademik, Mata Kuliah, Kelas, Mahasiswa, Enrollment.
+- Digital Learning: Materi, Kategori, Hypno-Literacy, Playlist, Forum, Tugas, Pengumpulan, Penilaian, Refleksi, Quiz, Portfolio.
+- Research & Innovation: Idea Bank, Proposal Builder, Reference Hub, Projects, Members, Tasks, Milestones, Data Repository, Publications, Innovation, Opportunities, Activity Log.
+- PWA Management: Dashboard, Devices, Subscriptions, Notification Logs, Sync Logs, Cache/Version Status.
+- Reports & Analytics.
+- Public Website.
+- Settings.
+
+## Dashboard Mahasiswa
+- Pembelajaran Saya: Mata Kuliah, Materi, Hypno-Literacy, Diskusi, Tugas, Nilai/Feedback, Refleksi, Quiz, Portofolio.
+- Research & Innovation: Ide, Proposal, Referensi, Proyek, Tugas, Data, Artikel, Inovasi, Peluang.
+- PWA: Status Offline, Materi Tersimpan, Draft Offline, Sinkronisasi, Notifikasi.
+- Profil dan Riwayat Aktivitas.
+
+# 10. Arsitektur dan Teknologi
+
+| Komponen | Teknologi |
+|---|---|
+| Backend | Laravel 12 |
+| Admin Panel | Filament |
+| Frontend | Bootstrap 5 |
+| Database | PostgreSQL |
+| Authentication | Laravel Authentication |
+| Authorization | Laravel Policies / RBAC |
+| Rich Text Editor | Tiptap atau TinyMCE |
+| File Storage | Laravel Filesystem |
+| Queue | Laravel Queue |
+| Cache | Redis (opsional) |
+| PWA | Web App Manifest + Service Worker |
+| Local Storage | IndexedDB + Cache Storage |
+| Push | Web Push API + VAPID |
+| Container | Docker |
+| Web Server | Nginx |
+| Development | OpenCode |
+| Deployment | VPS |
+
+Filament menggunakan Tailwind CSS secara internal. Bootstrap 5 digunakan untuk frontend publik dan mahasiswa; jangan memaksakan kedua framework styling dalam halaman/panel yang sama.
+
+Gunakan arsitektur **Modular Monolith**. Modul memiliki pemisahan tanggung jawab, tetapi berjalan dalam satu aplikasi Laravel. Struktur namespace dan autoload modul harus dikonfigurasi secara eksplisit.
+
+## 10.1 Struktur Folder Acuan
+```text
+dlhypnowrite/
+├── app/
+│   ├── Models/
+│   ├── Enums/
+│   ├── Policies/
+│   ├── Services/
+│   ├── Actions/
+│   ├── Notifications/
+│   ├── Filament/
+│   │   ├── Resources/
+│   │   ├── Pages/
+│   │   └── Widgets/
+│   └── Modules/
+│       ├── Academic/
+│       ├── Learning/
+│       ├── HypnoLiteracy/
+│       ├── Discussion/
+│       ├── Assignment/
+│       ├── Assessment/
+│       ├── Reflection/
+│       ├── Portfolio/
+│       ├── Quiz/
+│       ├── Research/
+│       ├── Publication/
+│       ├── Innovation/
+│       ├── Reporting/
+│       └── PWA/
+├── database/
+│   ├── migrations/
+│   ├── seeders/
+│   └── factories/
+├── public/
+│   ├── manifest.webmanifest
+│   ├── sw.js
+│   └── icons/
+├── resources/
+│   ├── views/
+│   │   ├── layouts/
+│   │   ├── public/
+│   │   ├── student/
+│   │   └── components/
+│   ├── css/
+│   └── js/
+├── routes/
+├── storage/
+├── tests/
+├── docs/
+│   └── sprint/
+├── docker/
+├── PRD.md
+├── README.md
+├── CHANGELOG.md
+└── docker-compose.yml
+```
+
+# 11. Database Design
+
+Daftar tabel awal berikut merupakan baseline; relasi, tipe data, indeks, unique constraint, foreign key, dan aturan penghapusan harus dirinci pada desain database/ERD sebelum implementasi setiap modul.
+
+## User & Profile
+- users
+- student_profiles
+- lecturer_profiles
+- roles
+- permissions
+- model_has_roles
+- model_has_permissions
+
+## Academic
+- academic_years
+- courses
+- classes
+- enrollments
+
+## Learning
+- material_categories
+- learning_materials
+- material_attachments
+- material_progress
+
+## Hypno-Literacy
+- hypno_contents
+- audio_playlists
+- playlist_items
+- audio_histories
+
+## Discussion
+- discussion_topics
+- discussion_posts
+- discussion_likes
+
+## Assignment & Assessment
+- assignments
+- assignment_attachments
+- submissions
+- submission_versions
+- rubrics
+- rubric_criteria
+- assessments
+- assessment_details
+- feedbacks
+
+## Reflection & Portfolio
+- reflection_prompts
+- reflections
+- reflection_comments
+- portfolios
+- portfolio_categories
+- portfolio_comments
+
+## Quiz
+- quizzes
+- quiz_questions
+- quiz_options
+- quiz_attempts
+- quiz_answers
+
+## Research Idea & Proposal
+- research_ideas
+- research_proposals
+- research_proposal_sections
+- research_proposal_reviews
+
+## Research Projects
+- research_projects
+- research_members
+- research_tasks
+- research_milestones
+- research_activity_logs
+
+## References
+- research_references
+- reference_authors
+- external_repositories
+
+## Research Data
+- research_datasets
+- research_data_files
+- research_dataset_permissions
+
+## Publication
+- research_publications
+- publication_authors
+- publication_versions
+- publication_reviews
+
+## Innovation & Opportunity
+- research_innovations
+- innovation_files
+- innovation_ip_records
+- research_opportunities
+- opportunity_categories
+- opportunity_bookmarks
+
+## PWA
+- pwa_devices
+- pwa_subscriptions
+- pwa_offline_downloads
+- pwa_sync_logs
+- pwa_notification_logs
+
+## System
+- notifications
+- announcements
+- activity_logs
+- settings
+- media_files
+
+**Prinsip database:** gunakan foreign key, unique constraints, indeks, timestamps, soft delete bila diperlukan, audit/version history, metadata sumber eksternal, dan kontrol akses. File privat menggunakan private storage. Data lokal perangkat bukan pengganti database server.
+
+# 12. Business Rules
+
+## Akademik
+1. Mahasiswa hanya mengakses kelas yang diikuti.
+2. Mahasiswa tidak dapat mengubah nilai.
+3. Dosen mengelola kelas dan enrollment.
+4. Enrollment tidak boleh duplikat.
+5. Materi privat memerlukan otorisasi.
+
+## Tugas
+1. Tugas memiliki deadline dan aturan keterlambatan.
+2. Revisi menyimpan version history.
+3. Nilai dan feedback hanya dapat diakses pihak berwenang.
+4. Status Submitted hanya diberikan setelah server mengonfirmasi penerimaan.
+
+## Hypno-Literacy
+1. Partisipasi sukarela.
+2. Audio dapat dihentikan kapan saja.
+3. Konten mengikuti hak akses.
+4. Riwayat hanya digunakan untuk tujuan pembelajaran.
+
+## Reflection & Portfolio
+1. Refleksi privat secara default.
+2. Akses dosen mengikuti relasi akademik dan kebijakan.
+3. Karya privat tidak terlihat publik.
+4. Publikasi membutuhkan persetujuan pemilik karya.
+
+## Research
+1. Ide memiliki pemilik dan status.
+2. Proposal memiliki version history.
+3. Proyek memiliki ketua dan anggota.
+4. Akses dataset mengikuti izin.
+5. Referensi mencatat sumber.
+6. Dataset tidak otomatis menjadi publik.
+7. Publikasi mencatat penulis dan metadata.
+8. Peluang riset mencantumkan sumber dan tanggal verifikasi.
+
+## PWA
+1. Produksi wajib menggunakan HTTPS.
+2. Data offline tidak dianggap terkirim sebelum server mengonfirmasi.
+3. Sinkronisasi memvalidasi autentikasi dan otorisasi.
+4. Konflik tidak boleh menimpa draft tanpa persetujuan.
+5. Cache privat tidak boleh lintas akun.
+6. Logout membersihkan atau mengunci data sensitif lokal.
+7. Pengguna dapat menghapus materi offline.
+8. Push memerlukan izin pengguna.
+9. Pengguna dapat mencabut perangkat/subscription.
+
+# 13. Public Website
+
+Halaman publik:
+- Home.
+- Tentang.
+- Profil Dr Mimin Sahmini.
+- Program.
+- Artikel.
+- Informasi penelitian.
+- Galeri inovasi.
+- Galeri karya mahasiswa yang disetujui.
+- Kontak.
+- Login.
+- Panduan instalasi PWA.
+
+# 14. Reports & Analytics
+
+## Laporan Akademik
+Mahasiswa, kelas, aktivitas belajar, akses materi, pengumpulan tugas, nilai, diskusi, dan refleksi.
+
+## Laporan Penelitian
+Ide, proposal, proyek, anggota, progres, dataset, publikasi, luaran, inovasi, dan HKI.
+
+## Laporan PWA
+Perangkat terdaftar, subscription, materi offline, aktivitas/gagal sinkronisasi, status notifikasi, dan versi aplikasi.
+
+Format ekspor: PDF, Excel, CSV.
+
+# 15. Notification System
+
+Notifikasi in-app dan push mencakup materi baru, tugas, deadline, komentar, feedback, revisi, jadwal penelitian, milestone, review proposal, peluang pendanaan, dan publikasi. Pengguna dapat mengatur preferensi. Sediakan in-app notification sebagai fallback jika push tidak didukung atau izin tidak diberikan.
+
+# 16. Non-Functional Requirements
+
+## Performance
+- Target waktu tampil halaman utama kurang dari 3 detik dalam kondisi normal.
+- Optimasi query, indeks, pagination, dan aset.
+- Proses berat menggunakan queue.
+- Cache PWA memiliki versi dan strategi invalidation.
+
+## Security
+- Authentication dan authorization.
+- Laravel Policies.
+- CSRF/XSS/SQL injection protection.
+- Rate limiting.
+- Password hashing.
+- Validasi upload.
+- Private file storage.
+- Audit log.
+- HTTPS.
+- Backup dan restore.
+- Kontrol akses per kelas/proyek/dataset.
+- Perlindungan data pribadi.
+- Isolasi cache dan IndexedDB per akun.
+
+## Usability
+- Responsive desktop, tablet, dan mobile.
+- Navigasi konsisten.
+- Editor nyaman.
+- Dashboard informatif.
+- Status offline dan sinkronisasi mudah dipahami.
+- Panduan instalasi PWA.
+
+## Reliability
+- Target ketersediaan 99% per bulan.
+- Backup terjadwal dan prosedur restore teruji.
+- Error logging dan monitoring.
+- Sinkronisasi dapat diulang dengan aman/idempotent.
+
+## Maintainability
+- Modular dan terdokumentasi.
+- Standar penamaan.
+- Migration terkontrol.
+- Unit, feature, dan regression testing.
+
+# 17. UI/UX Guideline
+
+Identitas visual:
+- Nama: dlhypnowrite.
+- Brand owner: Dr Mimin Sahmini.
+- Tagline: Learn • Focus • Create • Research • Innovate.
+- Primary: Purple.
+- Secondary: Lavender.
+- Accent: Soft Gold.
+- Background: White.
+- Text: Dark Slate.
+
+Konsep: modern academic, minimalis, profesional, human-centered, responsive, dan PWA-ready.
+
+Komponen: sidebar, top navigation, dashboard cards, data tables, forms, modal, tabs, progress bars, audio player, rich text editor, charts, notification dropdown, install prompt, offline indicator, dan sync status.
+
+# 18. Roadmap Pengembangan – 29 Sprint
+
+## Fase 1 – Foundation
+**Sprint 01 – Project Foundation**
+- Setup Laravel 12, PostgreSQL, Filament, Bootstrap 5, Docker, environment, struktur modular, dan dokumentasi.
+
+**Sprint 02 – Authentication & Authorization**
+- Login/logout, role dosen/mahasiswa, profil, authorization, dan policies.
+
+**Sprint 03 – Dashboard**
+- Dashboard dosen/mahasiswa, statistik, aktivitas, dan navigasi.
+
+## Fase 2 – Digital Learning
+**Sprint 04 – Academic Management**
+- Tahun akademik, mata kuliah, kelas, mahasiswa, dan enrollment.
+
+**Sprint 05 – Learning Materials**
+- Kategori, CRUD materi, upload, publikasi, dan progres.
+
+**Sprint 06 – Hypno-Literacy**
+- Audio, playlist, player, riwayat, dan evaluasi.
+
+**Sprint 07 – Discussion Forum**
+- Topik, thread, komentar, balasan, dan moderasi.
+
+**Sprint 08 – Assignment Management**
+- Tugas, deadline, instruksi, lampiran, dan status.
+
+**Sprint 09 – Writing Editor**
+- Rich text, autosave, draft, format, dan upload.
+
+**Sprint 10 – Submission & Revision**
+- Pengumpulan, version history, revisi, dan status.
+
+**Sprint 11 – Assessment & Feedback**
+- Rubrik, penilaian, komentar, feedback, dan rekap.
+
+**Sprint 12 – Learning Reflection**
+- Prompt, refleksi, komentar, dan riwayat.
+
+**Sprint 13 – Student Portfolio**
+- Kategori, karya, moderasi, dan publikasi.
+
+**Sprint 14 – Quiz & Evaluation**
+- Bank soal, tipe soal, percobaan, dan penilaian.
+
+**Sprint 15 – Notification & Reporting**
+- Notifikasi dan laporan PDF/Excel.
+
+**Sprint 16 – Public Website & UI Polish**
+- Landing page, profil, program, artikel, galeri, dan penyempurnaan UI.
+
+## Fase 3 – Security & Quality
+**Sprint 17 – Security & QA**
+- Audit keamanan, validasi, regression, bug fixing, pengujian akses, backup/restore.
+
+**Sprint 18 – Deployment & Documentation**
+- Docker deployment, VPS, Nginx, HTTPS, backup, dan dokumentasi.
+
+## Fase 4 – BRIN Research & Innovation
+**Sprint 19 – Research Idea Bank**
+- CRUD ide, kategori, bidang ilmu, masalah, tujuan, novelty, dan review.
+
+**Sprint 20 – Research Proposal Builder**
+- Template, editor, bab/subbab, referensi, revisi, dan ekspor.
+
+**Sprint 21 – BRIN Reference Hub**
+- Direktori, tautan portal BRIN/RIN/Karya/Data, metadata, dan API bila tersedia serta diizinkan.
+
+**Sprint 22 – Research Project Management**
+- Proyek, ketua, anggota, tugas, timeline, milestone, monitoring, dan laporan.
+
+**Sprint 23 – Research Data Repository**
+- Dataset, file, metadata, lisensi, hak akses, dan keamanan.
+
+**Sprint 24 – Scientific Publication Center**
+- Artikel, manuskrip, penulis, referensi, review, status, dan DOI.
+
+**Sprint 25 – Innovation & Opportunity Center**
+- Ide inovasi, prototipe, dokumentasi, HKI, peluang pendanaan, kompetisi, dan kolaborasi.
+
+**Sprint 26 – BRIN Integration & Testing**
+- Integrasi sumber publik, metadata, hak akses, keamanan, regression, dan dokumentasi.
+
+## Fase 5 – Progressive Web App
+**Sprint 27 – PWA Foundation**
+- Manifest, Service Worker, ikon, splash screen, install prompt, standalone mode, cache strategy, offline fallback, dan version update.
+
+**Sprint 28 – Offline Learning & Sync**
+- Materi offline, IndexedDB, offline writing, draft queue, sync manager, conflict resolution, sync logs, dan penghapusan cache sensitif.
+
+**Sprint 29 – Push Notification & PWA QA**
+- Web Push, VAPID, device registration, subscription management, Laravel Queue, notification preferences, multi-device testing, security/performance testing, dan PWA acceptance testing.
+
+## Fase 6 – Future Development
+Setelah 29 sprint dan stabilisasi: AI Writing Assistant, AI Research Assistant, AI Idea Generator, AI Proposal Assistant, AI Academic Writing Coach, dan integrasi layanan AI.
+
+# 19. Acceptance Criteria
+
+## Digital Learning
+- Dosen dapat login dan mengelola mata kuliah/kelas.
+- Mahasiswa dapat didaftarkan dan hanya mengakses kelas terkait.
+- Materi dapat diunggah dan dibaca.
+- Audio dapat diputar.
+- Diskusi berjalan.
+- Tugas dapat dibuat dan dikumpulkan.
+- Draft tersimpan dan revisi memiliki riwayat.
+- Dosen dapat menilai dan memberi feedback.
+- Refleksi, portofolio, dan quiz berfungsi.
+
+## Research & Innovation
+- Ide dapat dibuat dan direview.
+- Proposal dapat disusun, direvisi, dan diekspor.
+- Referensi tersimpan dengan sumber.
+- Proyek, anggota, tugas, dan milestone dapat dikelola.
+- Dataset memiliki metadata dan hak akses.
+- Publikasi dan penulis dapat didokumentasikan.
+- Inovasi dan peluang riset dapat dikelola.
+- Laporan dapat dihasilkan.
+
+## PWA
+- Aplikasi dapat diinstal pada platform yang mendukung.
+- Ikon dan standalone mode berfungsi.
+- Halaman cache dan materi yang diunduh dapat dibuka offline.
+- Draft tidak hilang saat koneksi terputus.
+- Sinkronisasi berjalan saat online.
+- Konflik ditangani tanpa overwrite diam-diam.
+- Push berjalan pada perangkat yang mendukung dan telah memberi izin.
+- Pengguna dapat mengatur notifikasi dan menghapus perangkat.
+- Cache privat tidak bocor antar akun.
+- Produksi menggunakan HTTPS.
+
+## Security & Quality
+- Hak akses sesuai role dan relasi.
+- File privat tidak terbuka tanpa otorisasi.
+- Validasi upload dan data berjalan.
+- Backup/restore diuji.
+- Pengujian responsive dilakukan.
+- Tidak ada bug kritis yang diketahui saat acceptance testing.
+
+# 20. Dokumentasi Proyek
+
+```text
+docs/
+├── ARCHITECTURE.md
+├── DATABASE.md
+├── DATABASE_ERD.md
+├── UI_UX_GUIDELINE.md
+├── SECURITY.md
+├── TESTING.md
+├── DEPLOYMENT.md
+├── USER_GUIDE.md
+├── API_INTEGRATION.md
+├── PWA_GUIDE.md
+└── sprint/
+    ├── SPRINT_01.md
+    ├── SPRINT_02.md
+    ├── ...
+    └── SPRINT_29.md
+```
+
+Dokumen root: `PRD.md`, `README.md`, `CHANGELOG.md`, `.env.example`, dan `docker-compose.yml`.
+
+# 21. Definition of Done
+
+Setiap sprint dinyatakan selesai jika:
+1. Fitur sesuai ruang lingkup sprint telah diimplementasikan.
+2. Migration, model, relasi, dan business logic tersedia.
+3. Authorization dan validasi diterapkan.
+4. Filament dan frontend terintegrasi sesuai kebutuhan.
+5. Unit test dan feature test lulus.
+6. Regression testing dilakukan.
+7. Tidak ada bug kritis yang diketahui.
+8. Dokumentasi diperbarui.
+9. Aplikasi berjalan di Docker.
+10. Acceptance criteria sprint terpenuhi.
+
+Untuk sprint PWA, pengujian mencakup online, offline, koneksi terputus, konflik sinkronisasi, izin push, dan perangkat/browser yang didukung.
+
+# 22. Risiko dan Mitigasi
+
+| Risiko | Mitigasi |
+|---|---|
+| Ruang lingkup besar | Pengembangan bertahap per sprint |
+| Integrasi BRIN terbatas | Mulai dengan tautan dan metadata |
+| Kebocoran data penelitian | Private storage dan policy |
+| Kehilangan tulisan | Autosave, versioning, dan backup |
+| Konflik sinkronisasi | Version check dan conflict resolution |
+| Browser tidak mendukung fitur | Progressive enhancement dan fallback |
+| Push tidak diterima | In-app notification sebagai fallback |
+| Cache bocor | Isolasi cache dan pembersihan saat logout |
+| Ketergantungan AI | AI sebagai fase lanjutan |
+
+# 23. Kesimpulan dan Pengesahan Baseline
+
+dlhypnowrite Dr Mimin Sahmini adalah platform terintegrasi yang mencakup Digital Learning, Hypno-Literacy, Creative Writing, Research, Innovation, dan PWA. Sistem menggunakan Laravel 12, Filament, Bootstrap 5, PostgreSQL, Modular Monolith, OpenCode, Docker, dan VPS.
+
+Pengembangan baseline dilakukan dalam 29 sprint. AI Writing Assistant berada di luar baseline dan menjadi pengembangan lanjutan setelah sistem utama stabil.
+
+**Dokumen ini merupakan baseline resmi pengembangan dlhypnowrite Dr Mimin Sahmini Version 2.1.** Perubahan kebutuhan harus dicatat dalam `CHANGELOG.md` dan tidak mengubah ruang lingkup inti tanpa persetujuan pemilik produk.
+
+**END OF DOCUMENT**
+
+*dlhypnowrite – Dr Mimin Sahmini*  
+*Learn • Focus • Create • Research • Innovate*
+"""
+
+output_path = "/mnt/data/PRD.md"
+pypandoc.convert_text(prd, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
+print(f"Created: {output_path}")

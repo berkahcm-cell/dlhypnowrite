@@ -1,0 +1,59 @@
+{
+    "name": "dlhypnowrite Dr Mimin Sahmini",
+    "short_name": "dlhypnowrite",
+    "description": "Digital Learning, Hypno-Literacy, Creative Writing, Research, Innovation & PWA Platform.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+    "orientation": "any",
+    "background_color": "#f8f7fc",
+    "theme_color": "#6d28d9",
+    "lang": "id",
+    "dir": "ltr",
+    "categories": ["education", "productivity"],
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Dashboard",
+            "short_name": "Dashboard",
+            "description": "Buka ruang belajar",
+            "url": "/dashboard",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Mata Kuliah",
+            "short_name": "Kuliah",
+            "description": "Lihat mata kuliah",
+            "url": "/courses",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Panduan PWA",
+            "short_name": "PWA",
+            "description": "Cara memasang aplikasi",
+            "url": "/panduan-pwa",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+        }
+    ]
+}

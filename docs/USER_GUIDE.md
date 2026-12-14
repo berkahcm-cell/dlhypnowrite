@@ -1,0 +1,110 @@
+# Panduan Pengguna
+
+## 1. Masuk
+
+Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika akun dinonaktifkan, hubungi administrator.
+
+### Foto Profil
+
+1. Buka **Profil saya**.
+2. Pada kartu profil, pilih file JPG, PNG, atau WebP (maksimal 2 MB), lalu klik **Unggah foto**.
+3. Foto langsung tampil di kartu profil, topbar, sidebar, dashboard, diskusi, portofolio, dan panel admin.
+4. Klik **Hapus foto** untuk kembali menggunakan avatar inisial.
+
+## 2. Dosen
+
+### Menyiapkan Kelas
+
+1. Masuk ke panel admin `/admin`.
+2. Buat **Mata Kuliah** (kode, nama, SKS, semester, dosen).
+3. Buat **Kelas** dan kode enrollment.
+4. Daftarkan mahasiswa melalui panel admin atau gunakan kode kelas.
+5. Terbitkan materi dan tugas.
+
+### Menilai Tugas
+
+1. Buka mata kuliah → tugas.
+2. Lihat daftar pengumpulan.
+3. Klik **Nilai**, masukkan skor dan umpan balik.
+4. Centang **Minta revisi** bila karya perlu diperbaiki.
+5. Simpan. Mahasiswa melihat nilai/feedback di dashboard dan halaman tugas.
+
+### Meninjau Ide Penelitian
+
+1. Buka **Ide penelitian**.
+2. Pilih ide dari mahasiswa.
+3. Isi status review dan catatan.
+4. Simpan. Riwayat aktivitas tercatat.
+
+## 3. Mahasiswa
+
+### Belajar
+
+- **Mata kuliah** menampilkan kelas, materi, tugas, dan diskusi.
+- Klik materi untuk membaca; progres ditandai selesai.
+- **Hypno-Literacy** menyediakan audio relaksasi/fokus dan riwayat.
+
+### Mengumpulkan Tugas
+
+1. Buka tugas.
+2. Tulis di editor. Draft lokal tersimpan otomatis.
+3. Lampirkan file bila perlu.
+4. Klik **Kumpulkan tugas**. Versi baru tersimpan.
+5. Jika diminta revisi, perbarui dan kumpulkan ulang.
+
+### Refleksi dan Portofolio
+
+- Refleksi bersifat privat secara default.
+- Portofolio dapat disimpan privat atau publik. Karya publik tampil di galeri.
+
+### Mengerjakan Quiz
+
+1. Buka **Quiz & evaluasi** di sidebar.
+2. Pilih quiz, lalu baca aturan, durasi, dan batas percobaan.
+3. Klik **Mulai quiz**. Timer berjalan sejak percobaan dimulai.
+4. Jawab pilihan ganda, benar/salah, atau jawaban singkat.
+5. Klik **Kumpulkan jawaban**. Sistem menilai otomatis dan menampilkan pembahasan.
+6. Jika masih ada sisa percobaan, Anda dapat mengerjakan ulang.
+
+### Melihat Laporan (Dosen/Administrator)
+
+1. Buka **Laporan & analitik**.
+2. Pilih laporan Akademik, Penelitian & Inovasi, atau PWA.
+3. Gunakan filter kelas pada laporan akademik bila diperlukan.
+4. Klik **PDF**, **Excel**, atau **CSV** untuk mengunduh laporan.
+5. Rekap hasil quiz dapat diunduh dari halaman **Rekap hasil quiz**.
+
+### Notifikasi
+
+1. Ikon lonceng di topbar menampilkan notifikasi yang belum dibaca.
+2. Buka **Notifikasi** untuk melihat seluruh riwayat, membuka tautan, atau menandai semua sudah dibaca.
+3. Buka **Preferensi** untuk memilih kategori yang ingin diterima dan mengaktifkan/mematikan email.
+4. Notifikasi muncul untuk materi baru, tugas baru, pengingat tenggat, nilai/umpan balik, quiz baru, balasan diskusi, serta review ide dan proposal.
+5. Pengingat tenggat dijalankan scheduler harian pukul 07.00 WIB untuk tugas yang belum dikumpulkan.
+
+### Riset
+
+- Buat ide penelitian, lengkapi latar belakang/masalah/tujuan/novelty.
+- Ajukan untuk review dosen.
+- Lihat proyek penelitian yang melibatkan Anda.
+- Simpan referensi dengan sumber dan tanggal akses.
+- Catat publikasi sebagai draft.
+
+## 4. Administrator
+
+- Kelola pengguna di panel admin.
+- Pantau data akademik, pembelajaran, dan riset.
+- Konfigurasi infrastruktur, backup, dan monitoring.
+- Lihat **Audit Log** di panel admin untuk menelusuri login, logout, login gagal, pengumpulan, penilaian, quiz, dan review riset.
+- Buat backup dengan `php artisan dlhw:backup`; verifikasi dengan `php artisan dlhw:restore <arsip> --check`; pulihkan hanya saat maintenance dengan `--force`.
+- Administrator teknis tidak otomatis berhak membaca refleksi privat atau dataset restricted tanpa dasar kewenangan.
+
+## 5. PWA
+
+- Tombol **Instal aplikasi** muncul bila browser mendukung.
+- Di iOS, gunakan **Add to Home Screen**.
+- Buka **PWA & perangkat** untuk mendaftarkan perangkat, mencabut perangkat, dan melihat log sinkronisasi.
+
+## 6. Bantuan
+
+Hubungi `mimin@dlhypnowrite.test` untuk masalah akademik. Untuk masalah teknis, sertakan browser, perangkat, halaman, dan waktu kejadian.
