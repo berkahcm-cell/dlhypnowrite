@@ -2,6 +2,7 @@
 <div class="side-label">Ruang belajar</div>
 <a class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a>
 <a class="side-link {{ request()->routeIs('courses.*') ? 'active' : '' }}" href="{{ route('courses.index') }}"><i class="bi bi-journal-bookmark"></i> Mata kuliah</a>
+<a class="side-link {{ request()->routeIs('events.index') || request()->routeIs('events.show') || request()->routeIs('events.mine') ? 'active' : '' }}" href="{{ route('events.index') }}"><i class="bi bi-calendar-event"></i> Agenda & seminar</a>
 <a class="side-link {{ request()->routeIs('hypno.*') ? 'active' : '' }}" href="{{ route('hypno.index') }}"><i class="bi bi-soundwave"></i> Hypno-Literacy</a>
 <a class="side-link {{ request()->routeIs('quizzes.*') ? 'active' : '' }}" href="{{ route('quizzes.index') }}"><i class="bi bi-patch-question"></i> Quiz & evaluasi</a>
 <a class="side-link {{ request()->routeIs('reflections.*') ? 'active' : '' }}" href="{{ route('reflections.index') }}"><i class="bi bi-journal-text"></i> Refleksi</a>

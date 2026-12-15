@@ -28,7 +28,7 @@ Status per 14 Desember 2026.
 | 22 | Research Project Management | Sebagian |
 | 23 | Research Data Repository | Sebagian |
 | 24 | Scientific Publication Center | Sebagian |
-| 25 | Innovation & Opportunity Center | Belum |
+| 25 | Innovation & Opportunity Center | Sebagian (agenda workshop/seminar + pendaftaran tersedia; pusat inovasi/HKI belum) |
 | 26 | BRIN Integration & Testing | Sebagian |
 | 27 | PWA Foundation | Selesai |
 | 28 | Offline Learning & Sync | Sebagian |

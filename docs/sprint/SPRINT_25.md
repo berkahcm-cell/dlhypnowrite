@@ -1,6 +1,6 @@
-﻿# Sprint 25 - Innovation & Opportunity Center
+# Sprint 25 - Innovation & Opportunity Center
 
-**Status:** Belum
+**Status:** Sebagian
 
 ## Tujuan
 
@@ -8,15 +8,14 @@ Ide inovasi, prototipe, HKI, peluang, kompetisi, kolaborasi.
 
 ## Implementasi saat ini
 
-Model dan data demo tersedia; UI belum.
+Modul Agenda Workshop & Seminar tersedia: agenda publik, pendaftaran peserta, kode tiket, kapasitas/deadline, notifikasi, panel admin, dan halaman Agenda Saya. Model inovasi, peluang riset, dataset, dan publikasi tetap tersedia.
 
 ## Backlog / kekurangan
 
-Halaman inovasi, prototipe, HKI, peluang, pengingat, verifikasi sumber.
+Halaman pusat inovasi, prototipe, HKI, peluang riset, pengingat agenda lanjutan, dan verifikasi sumber.
 
 ## Bukti dan referensi
 
 - docs/IMPLEMENTATION_STATUS.md
 - docs/TESTING.md
 - CHANGELOG.md
-

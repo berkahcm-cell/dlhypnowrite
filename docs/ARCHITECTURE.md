@@ -90,6 +90,10 @@ Setiap halaman privat menggunakan middleware `auth` dan `active`. Otorisasi kela
 
 `ProfileController` menangani unggah/ganti/hapus foto ke disk `public` (`avatars/`). `AvatarController` menyajikan file melalui `/avatars/{user}` dengan validasi keberadaan dan prefiks path. Komponen `x-user-avatar` memakai foto atau inisial; `User::getFilamentAvatarUrl()` menghubungkan foto yang sama ke panel Filament.
 
+### Workshop & Seminar
+
+`Event` dan `EventRegistration` membentuk modul agenda. Halaman publik `/agenda` menampilkan agenda mendatang dan arsip; `/agenda/saya` menampilkan pendaftaran pengguna. Pendaftaran memakai transaksi database dan `lockForUpdate` untuk mencegah kuota terlampaui, menghasilkan kode tiket, serta mengirim `EventRegisteredNotification`. Tautan meeting hanya ditampilkan kepada peserta aktif dan pengelola. Panel Filament menyediakan resource **Workshop & Seminar** dan **Peserta Agenda**.
+
 ## 5. PWA
 
 ```text

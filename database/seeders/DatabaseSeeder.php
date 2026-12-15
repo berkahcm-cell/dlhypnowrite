@@ -13,6 +13,8 @@ use App\Models\Course;
 use App\Models\DiscussionPost;
 use App\Models\DiscussionTopic;
 use App\Models\Enrollment;
+use App\Models\Event;
+use App\Models\EventRegistration;
 use App\Models\HypnoContent;
 use App\Models\LearningMaterial;
 use App\Models\MaterialCategory;
@@ -536,5 +538,53 @@ class DatabaseSeeder extends Seeder
                 $students[1]->notify(new SubmissionGradedNotification($gradedSubmission));
             }
         }
+
+        $workshop = Event::updateOrCreate(
+            ['slug' => 'workshop-menulis-kreatif-berbantuan-ai'],
+            [
+                'type' => 'workshop',
+                'title' => 'Workshop Menulis Kreatif Berbantuan AI',
+                'description' => "Workshop praktis untuk memanfaatkan kecerdasan artifisial secara etis dalam proses menulis kreatif.\n\nPeserta akan belajar menyusun prompt, mengembangkan ide, dan tetap menjaga suara penulis sendiri. Sesi mencakup latihan menulis, diskusi etika AI, dan umpan balik kelompok.\n\nPeserta disarankan membawa laptop.",
+                'speaker' => 'Dr. Mimin Sahmini, M.Pd.',
+                'speaker_affiliation' => 'Pendidikan Bahasa Indonesia',
+                'mode' => 'hybrid',
+                'location' => 'Ruang 2.3, Kampus',
+                'meeting_url' => 'https://meet.example.com/dlhypnowrite-workshop',
+                'starts_at' => now()->addDays(7)->setTime(9, 0),
+                'ends_at' => now()->addDays(7)->setTime(12, 0),
+                'registration_deadline' => now()->addDays(5)->setTime(23, 59),
+                'capacity' => 30,
+                'status' => 'published',
+                'created_by' => $lecturer->id,
+            ],
+        );
+
+        Event::updateOrCreate(
+            ['slug' => 'seminar-literasi-digital-dan-kecerdasan-artifisial'],
+            [
+                'type' => 'seminar',
+                'title' => 'Seminar Literasi Digital & Kecerdasan Artifisial',
+                'description' => 'Seminar tentang literasi digital, etika penggunaan kecerdasan artifisial, dan implikasinya bagi pembelajaran bahasa di perguruan tinggi.',
+                'speaker' => 'Dr. Mimin Sahmini, M.Pd.',
+                'speaker_affiliation' => 'Pendidikan Bahasa Indonesia',
+                'mode' => 'online',
+                'location' => null,
+                'meeting_url' => null,
+                'starts_at' => now()->subDays(14)->setTime(13, 0),
+                'ends_at' => now()->subDays(14)->setTime(15, 0),
+                'registration_deadline' => now()->subDays(15)->setTime(23, 59),
+                'capacity' => 100,
+                'status' => 'completed',
+                'created_by' => $lecturer->id,
+            ],
+        );
+
+        EventRegistration::updateOrCreate(
+            ['event_id' => $workshop->id, 'user_id' => $students[1]->id],
+            [
+                'status' => 'registered',
+                'registered_at' => now()->subDay(),
+            ],
+        );
     }
 }

@@ -29,6 +29,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Tentang</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('program') ? 'active' : '' }}" href="{{ route('program') }}">Program</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}" href="{{ route('events.index') }}">Agenda</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('gallery*') ? 'active' : '' }}" href="{{ route('gallery') }}">Galeri Karya</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('pwa.guide') ? 'active' : '' }}" href="{{ route('pwa.guide') }}">Panduan PWA</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Kontak</a></li>
@@ -70,6 +71,7 @@
                     <div class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing:.08em;">Jelajahi</div>
                     <div class="d-grid gap-2 small">
                         <a href="{{ route('program') }}">Program</a>
+                        <a href="{{ route('events.index') }}">Agenda</a>
                         <a href="{{ route('gallery') }}">Galeri karya</a>
                         <a href="{{ route('pwa.guide') }}">Panduan PWA</a>
                         <a href="{{ route('login') }}">Masuk ke platform</a>

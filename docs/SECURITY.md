@@ -38,6 +38,8 @@
 - Laporan dan ekspor hanya tersedia untuk dosen/administrator; mahasiswa tidak dapat mengakses rekap nilai kelas.
 - Notifikasi hanya dapat dibaca/ditandai oleh pemiliknya; akses notifikasi pengguna lain menghasilkan `404`.
 - Preferensi notifikasi disimpan per pengguna dan dapat mematikan kategori atau email kapan saja.
+- Tautan meeting hanya diberikan kepada peserta dengan pendaftaran aktif dan pengelola; pengunjung hanya melihat agenda yang dipublikasikan.
+- Pendaftaran agenda menggunakan transaksi dan penguncian baris untuk mencegah pendaftaran ganda dan pelanggaran kuota.
 
 ### Header
 

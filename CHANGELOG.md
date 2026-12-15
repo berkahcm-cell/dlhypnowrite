@@ -2,6 +2,32 @@
 
 Semua perubahan penting pada dlhypnowrite dicatat di sini.
 
+## [0.7.0] — 2026-12-15
+
+### Added
+
+- Modul **Workshop & Seminar**: agenda publik `/agenda`, detail acara `/agenda/{slug}`, dan halaman **Agenda Saya** `/agenda/saya`.
+- Pengelolaan agenda di panel Filament: judul, slug, jenis (workshop/seminar), mode (offline/online/hybrid), narasumber, deskripsi, jadwal, batas pendaftaran, kapasitas, lokasi, tautan meeting, poster, dan status.
+- Resource **Peserta Agenda** dengan kode tiket, status, catatan, aksi tandai hadir, dan pembatalan pendaftaran.
+- Pendaftaran peserta berbasis akun, satu pendaftaran aktif per agenda, pembatalan dan pendaftaran ulang, batas kuota, serta batas waktu pendaftaran.
+- Kode tiket unik otomatis, notifikasi pendaftaran (`EventRegisteredNotification`) dengan kategori preferensi baru **Workshop & seminar**.
+- Tautan meeting hanya terlihat oleh peserta aktif dan pengelola.
+- Poster agenda dengan validasi gambar dan rute penyajian khusus.
+- Seksi agenda terdekat di halaman utama, tautan navigasi publik, dan tautan sidebar.
+- Data demo workshop hybrid dan seminar online yang telah selesai.
+- Pengujian fitur agenda (8 test) termasuk kuota, deadline, pendaftaran ganda, pembatalan, pratinjau draft, akses admin, poster, dan notifikasi.
+
+### Changed
+
+- Menu admin mendapat grup **Agenda & Seminar**.
+- Total pengujian menjadi 69 test (309 assertion).
+
+### Known Limitations
+
+- Pendaftaran memerlukan akun pengguna; pendaftaran tamu tanpa akun belum tersedia.
+- Belum ada pembayaran, waiting list, QR check-in, atau sertifikat kehadiran otomatis.
+- Pengingat agenda otomatis belum dijadwalkan secara terpisah dari notifikasi pendaftaran.
+
 ## [0.6.0] — 2026-12-15
 
 ### Added

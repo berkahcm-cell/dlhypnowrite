@@ -36,6 +36,14 @@ Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika 
 3. Isi status review dan catatan.
 4. Simpan. Riwayat aktivitas tercatat.
 
+### Mengelola Workshop & Seminar
+
+1. Buka panel admin → **Agenda & Seminar** → **Workshop & Seminar**.
+2. Buat agenda: jenis, mode, narasumber, jadwal, batas pendaftaran, kapasitas, lokasi/tautan meeting, serta poster.
+3. Ubah status menjadi **Terbit** agar agenda tampil di `/agenda` dan halaman utama.
+4. Pantau peserta melalui menu **Peserta Agenda**; tandai hadir atau batalkan pendaftaran bila perlu.
+5. Tautan meeting hanya terlihat oleh peserta aktif dan pengelola.
+
 ## 3. Mahasiswa
 
 ### Belajar
@@ -65,6 +73,14 @@ Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika 
 4. Jawab pilihan ganda, benar/salah, atau jawaban singkat.
 5. Klik **Kumpulkan jawaban**. Sistem menilai otomatis dan menampilkan pembahasan.
 6. Jika masih ada sisa percobaan, Anda dapat mengerjakan ulang.
+
+### Mengikuti Workshop & Seminar
+
+1. Buka **Agenda** di navigasi atau sidebar.
+2. Pilih agenda, lalu klik **Daftar sekarang** (perlu masuk ke akun).
+3. Simpan kode tiket yang muncul di halaman agenda dan **Agenda Saya**.
+4. Buka **Agenda Saya** untuk melihat jadwal, status, dan kode tiket.
+5. Tautan meeting tersedia setelah pendaftaran; pendaftaran dapat dibatalkan sebelum agenda dimulai.
 
 ### Melihat Laporan (Dosen/Administrator)
 

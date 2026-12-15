@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Event;
 use App\Models\Portfolio;
 use App\Models\ResearchPublication;
 use App\Models\User;
@@ -27,6 +28,13 @@ class HomeController extends Controller
             'publications' => ResearchPublication::with('user')
                 ->whereIn('status', ['published', 'accepted'])
                 ->latest()
+                ->take(3)
+                ->get(),
+            'upcomingEvents' => Event::query()
+                ->published()
+                ->upcoming()
+                ->withCount(['activeRegistrations as active_registrations_count'])
+                ->orderBy('starts_at')
                 ->take(3)
                 ->get(),
         ]);

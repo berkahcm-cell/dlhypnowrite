@@ -12,7 +12,7 @@ Pengujian menggunakan SQLite in-memory yang dikonfigurasi di `phpunit.xml`. Seti
 
 ## 2. Cakupan Saat Ini
 
-**61 test lulus, 258 assertion.**
+**69 test lulus, 309 assertion.**
 
 | Berkas | Yang diuji |
 |---|---|
@@ -31,6 +31,7 @@ Pengujian menggunakan SQLite in-memory yang dikonfigurasi di `phpunit.xml`. Seti
 | `ProfilePhotoTest` | Unggah/ganti/hapus foto, validasi file, layanan URL avatar, URL avatar Filament |
 | `AdminCommandTest` | Pembuatan administrator produksi, validasi email, dan kata sandi minimum |
 | `DeploymentConfigTest` | Stage Docker, healthcheck, batas upload PHP, Predis, trusted proxy, `.dockerignore`, reverse proxy TLS |
+| `EventTest` | Agenda publik, pendaftaran, tiket, notifikasi, kuota, deadline, pembatalan, pratinjau draft, akses admin, poster |
 
 ## 3. Matriks QA Manual
 
@@ -50,6 +51,7 @@ Pengujian menggunakan SQLite in-memory yang dikonfigurasi di `phpunit.xml`. Seti
 - [x] CSP report-only lokal diperiksa melalui browser tanpa pelanggaran; header admin tidak dipasangi CSP frontend.
 - [x] Login/logout/gagal login tercatat di audit log admin.
 - [x] Foto profil: unggah, ganti, validasi, hapus, tampilan di profil/dashboard/Filament.
+- [x] Agenda: daftar publik, detail, poster, pendaftaran, kode tiket, Agenda Saya, panel admin, dan meeting link hanya untuk peserta.
 - [x] Panel admin: dashboard, daftar, form create/edit.
 
 ### Mobile 390×844

@@ -12,7 +12,7 @@ Fondasi aplikasi dan vertical slice utama sudah berjalan. Ini **bukan** implemen
 | SQLite lokal / PostgreSQL produksi | Selesai | PostgreSQL belum diuji runtime di mesin ini |
 | Autentikasi + role + akun nonaktif | Selesai | 3 peran, rate limit login |
 | Profil pengguna + foto | Selesai | Biodata, unggah/ganti/hapus foto JPG/PNG/WebP maks 2 MB, avatar topbar/sidebar/admin |
-| Filament admin | Selesai | 12 resource inti termasuk quiz, bank soal, dan audit log; dashboard widget |
+| Filament admin | Selesai | 14 resource inti termasuk quiz, bank soal, agenda, peserta agenda, dan audit log; dashboard widget |
 | Dashboard dosen/mahasiswa/admin | Selesai | Statistik, tenggat, aktivitas |
 | Akademik: tahun, mata kuliah, kelas, enrollment | Sebagian | Admin CRUD; enrollment belum punya UI mandiri |
 | Materi + kategori + progres baca | Sebagian | Konten teks + lampiran; editor Filament rich text |
@@ -21,6 +21,7 @@ Fondasi aplikasi dan vertical slice utama sudah berjalan. Ini **bukan** implemen
 | Tugas + submit + versi + nilai + feedback | Selesai | Autosave lokal; rubrik belum |
 | Refleksi | Selesai | Privat default, skor konsentrasi |
 | Portofolio | Sebagian | CRUD dasar, moderasi/upload file belum |
+| Workshop & Seminar | Selesai | Agenda publik, poster, pendaftaran pengguna, kode tiket, kapasitas, deadline, mode online/offline/hybrid, notifikasi, Agenda Saya, panel admin |
 | Quiz & Evaluation | Selesai | Pilihan ganda, benar/salah, jawaban singkat, timer, batas percobaan, penilaian otomatis, pembahasan, rekap dan ekspor hasil |
 | Research Idea Bank | Selesai | Create, review, status |
 | Proposal Builder | Sebagian | Form 13 bagian (judul terpisah), autosave lokal, pengajuan, review dosen; ekspor DOCX/PDF belum |
@@ -55,6 +56,8 @@ Fondasi aplikasi dan vertical slice utama sudah berjalan. Ini **bukan** implemen
 | `/hypno-literacy` | Audio dan riwayat |
 | `/reflections` | Refleksi |
 | `/portfolio` | Portofolio |
+| `/agenda` | Agenda workshop & seminar |
+| `/agenda/saya` | Agenda yang diikuti pengguna |
 | `/research/ideas` | Idea Bank |
 | `/research/proposals` | Proposal penelitian |
 | `/research/projects` | Proyek penelitian |

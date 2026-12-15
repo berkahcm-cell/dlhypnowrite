@@ -6,6 +6,7 @@ use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscussionController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HypnoLiteracyController;
 use App\Http\Controllers\MaterialController;
@@ -34,6 +35,10 @@ Route::get('/panduan-pwa', [HomeController::class, 'pwaGuide'])->name('pwa.guide
 Route::get('/kontak', [HomeController::class, 'contact'])->name('contact');
 Route::get('/offline', fn () => view('offline'))->name('offline');
 Route::get('/avatars/{user}', [AvatarController::class, 'show'])->name('profile.avatar');
+Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
+Route::middleware(['auth', 'active'])->get('/agenda/saya', [EventController::class, 'mine'])->name('events.mine');
+Route::get('/agenda/{event:slug}', [EventController::class, 'show'])->name('events.show');
+Route::get('/agenda/{event:slug}/poster', [EventController::class, 'poster'])->name('events.poster');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
@@ -76,6 +81,9 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
     Route::post('/portfolio', [PortfolioController::class, 'store'])->name('portfolio.store');
+
+    Route::post('/agenda/{event:slug}/register', [EventController::class, 'register'])->name('events.register');
+    Route::delete('/agenda/{event:slug}/register', [EventController::class, 'cancel'])->name('events.cancel');
 
     Route::prefix('research')->name('research.')->group(function () {
         Route::get('/ideas', [ResearchIdeaController::class, 'index'])->name('ideas.index');

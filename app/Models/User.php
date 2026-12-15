@@ -30,6 +30,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         'quiz' => 'Quiz baru',
         'discussions' => 'Balasan diskusi',
         'research' => 'Riset & proposal',
+        'events' => 'Workshop & seminar',
     ];
 
     /**
@@ -164,6 +165,11 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     public function quizAttempts(): HasMany
     {
         return $this->hasMany(QuizAttempt::class);
+    }
+
+    public function eventRegistrations(): HasMany
+    {
+        return $this->hasMany(EventRegistration::class);
     }
 
     public function wantsNotification(string $category): bool

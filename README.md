@@ -18,6 +18,7 @@ Repositori ini berisi implementasi awal **dlhypnowrite v2.1** dengan Laravel 12,
 - Keamanan: CSP (produksi), security headers, audit login/logout, rate limit, private file download, audit log admin.
 - Backup terverifikasi: arsip ZIP database + storage, checksum SHA-256, verifikasi arsip, dan restore dengan konfirmasi eksplisit.
 - Foto profil: unggah/ganti/hapus foto JPG/PNG/WebP, tampil di topbar, sidebar, dashboard, diskusi, portofolio, dan panel admin.
+- Workshop & Seminar: agenda publik, detail acara, poster, pendaftaran peserta, kode tiket, batas kuota/deadline, mode online/offline/hybrid, dan halaman Agenda Saya.
 - Diskusi kelas, refleksi privat, dan portofolio.
 - Hypno-Literacy dengan empat audio demo dan riwayat pemutaran.
 - Research Idea Bank, proyek penelitian, referensi ilmiah, dan publikasi.
@@ -43,6 +44,8 @@ Status rinci per modul ada di [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATIO
 ![Audit log](docs/screenshots/32-admin-activity-logs.png)
 
 ![Profile photo](docs/screenshots/33-profile-photo.png)
+
+![Agenda workshop & seminar](docs/screenshots/37-agenda-public.png)
 
 ## Persyaratan Lokal
 
@@ -115,7 +118,7 @@ Panel admin: `http://127.0.0.1:8000/admin` (dosen dan administrator).
 
 ```bash
 php artisan migrate:fresh --seed   # reset database lokal + data demo
-php artisan test                   # 61 automated tests
+php artisan test                   # 69 automated tests
 npm run build                      # aset Bootstrap + JS + PWA
 php artisan optimize:clear         # bersihkan cache
 php artisan notifications:send-deadline-reminders  # pengingat tenggat manual

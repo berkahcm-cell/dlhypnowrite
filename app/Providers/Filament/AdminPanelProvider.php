@@ -40,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 'Akademik',
                 'Digital Learning',
+                'Agenda & Seminar',
                 'Riset & Inovasi',
                 'Sistem',
                 'Laporan',

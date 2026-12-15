@@ -36,6 +36,7 @@
                                             @case('quiz') Quiz, pre-test, dan post-test baru. @break
                                             @case('discussions') Balasan pada topik diskusi yang Anda ikuti. @break
                                             @case('research') Review ide penelitian dan proposal. @break
+                                            @case('events') Pendaftaran dan informasi workshop atau seminar. @break
                                         @endswitch
                                     </span>
                                 </span>

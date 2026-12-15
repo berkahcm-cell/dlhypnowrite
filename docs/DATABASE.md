@@ -47,6 +47,11 @@ Pengembangan lokal menggunakan SQLite di `database/database.sqlite`. Produksi me
 - `portfolio_categories`
 - `portfolios`
 
+### Workshop & Seminar
+
+- `events` — jenis agenda, judul, slug, deskripsi, narasumber, mode, lokasi, tautan meeting, poster, jadwal, batas pendaftaran, kapasitas, status, pembuat.
+- `event_registrations` — pendaftaran unik per agenda/pengguna, status (terdaftar/hadir/dibatalkan), kode tiket, waktu daftar dan kehadiran.
+
 ### Riset dan Inovasi
 
 - `research_ideas`

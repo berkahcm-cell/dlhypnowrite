@@ -138,6 +138,28 @@
     </div>
 </section>
 
+@if($upcomingEvents->isNotEmpty())
+<section class="section-tight">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <div class="section-kicker mb-2">Agenda</div>
+                <h2 class="section-title mb-1">Workshop & seminar terdekat.</h2>
+                <p class="text-muted-2 mb-0">Ruang belajar untuk berlatih, berdiskusi, dan berjejaring.</p>
+            </div>
+            <a href="{{ route('events.index') }}" class="btn btn-soft">Lihat semua agenda <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach($upcomingEvents as $event)
+                <div class="col-md-6 col-xl-4">
+                    @include('events.partials.card', ['event' => $event])
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section class="section-tight pb-5">
     <div class="container">
         <div class="card border-0 rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg,#2e1065,#5b21b6);">

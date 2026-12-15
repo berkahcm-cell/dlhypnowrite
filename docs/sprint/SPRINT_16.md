@@ -1,4 +1,4 @@
-﻿# Sprint 16 - Public Website & UI Polish
+# Sprint 16 - Public Website & UI Polish
 
 **Status:** Selesai
 
@@ -8,7 +8,7 @@ Landing page, profil, program, artikel, galeri, UI.
 
 ## Implementasi saat ini
 
-Home, tentang, program, galeri, panduan PWA, kontak, galeri karya, desain responsif, PWA install prompt.
+Home, tentang, program, galeri, panduan PWA, kontak, galeri karya, agenda workshop/seminar publik, desain responsif, PWA install prompt.
 
 ## Backlog / kekurangan
 
@@ -19,4 +19,3 @@ Artikel publik dan halaman program individual.
 - docs/IMPLEMENTATION_STATUS.md
 - docs/TESTING.md
 - CHANGELOG.md
-
