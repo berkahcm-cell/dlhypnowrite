@@ -201,6 +201,7 @@ resources/
 - [Keamanan](docs/SECURITY.md)
 - [Pengujian](docs/TESTING.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [Panduan hosting](docs/HOSTING.md)
 - [Panduan PWA](docs/PWA_GUIDE.md)
 - [Panduan pengguna](docs/USER_GUIDE.md)
 - [Integrasi BRIN](docs/API_INTEGRATION.md)

@@ -1,5 +1,7 @@
 # Deployment
 
+Untuk panduan shared hosting/cPanel dan ringkasan VPS tanpa Docker, lihat [HOSTING.md](HOSTING.md).
+
 ## 1. Prasyarat
 
 - VPS Linux dengan Docker Engine dan Docker Compose.

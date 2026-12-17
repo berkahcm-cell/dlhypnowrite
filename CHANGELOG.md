@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada dlhypnowrite dicatat di sini.
 
+## [0.9.2] — 2026-12-17
+
+### Added
+
+- Panduan hosting lengkap: shared hosting/cPanel dan VPS/Docker (`docs/HOSTING.md`), berisi kebutuhan server, DNS, SSL, cron, queue, upload, backup, keamanan, checklist go-live, dan troubleshooting.
+- Tautan panduan hosting ditambahkan ke README dan dokumentasi deployment.
+
 ## [0.9.1] — 2026-12-17
 
 ### Changed
