@@ -18,7 +18,7 @@ class ResearchProjectResource extends Resource
 {
     protected static ?string $model = ResearchProject::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolderOpen;
 
     protected static string|\UnitEnum|null $navigationGroup = 'Riset & Inovasi';
 

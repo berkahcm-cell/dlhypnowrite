@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada dlhypnowrite dicatat di sini.
 
+## [0.9.1] — 2026-12-17
+
+### Changed
+
+- Ikon sidebar panel admin disesuaikan per modul: akademik, enrollment, pembelajaran, tugas, pengumpulan, quiz, bank soal, agenda, peserta agenda, inovasi, proyek, publikasi, pengguna, dan audit log.
+- Ikon grup navigasi tidak dipakai karena Filament menyembunyikan ikon item ketika grup juga memiliki ikon.
+- Ditambahkan tangkapan layar sidebar admin dengan ikon modul: `docs/screenshots/48-admin-sidebar-icons.png`.
+
 ## [0.9.0] — 2026-12-17
 
 ### Changed

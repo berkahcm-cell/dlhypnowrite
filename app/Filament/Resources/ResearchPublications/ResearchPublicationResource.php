@@ -18,7 +18,7 @@ class ResearchPublicationResource extends Resource
 {
     protected static ?string $model = ResearchPublication::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
 
     protected static string|\UnitEnum|null $navigationGroup = 'Riset & Inovasi';
 
