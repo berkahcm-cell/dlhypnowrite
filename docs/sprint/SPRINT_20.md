@@ -8,11 +8,11 @@ Template, editor, bab/subbab, referensi, revisi, ekspor.
 
 ## Implementasi saat ini
 
-Form proposal 13 bagian (judul terpisah), autosave lokal per bagian, simpan draft, pengajuan, review dosen, dan status.
+Form proposal 13 bagian (judul terpisah), autosave lokal per bagian, simpan draft, pengajuan, review dosen, status, serta ekspor PDF dan DOCX.
 
 ## Backlog / kekurangan
 
-Ekspor DOCX/PDF, riwayat versi proposal, lampiran, dan review bertahap per bagian.
+Riwayat versi proposal, lampiran file, dan review bertahap per bagian.
 
 ## Bukti dan referensi
 

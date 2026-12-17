@@ -9,7 +9,7 @@ Menyiapkan fondasi aplikasi Laravel 12, database, panel admin, frontend Bootstra
 ## Implementasi
 
 - Laravel 12 dengan autoload standar.
-- Konfigurasi `.env` lokal: SQLite, locale `id`, URL `127.0.0.1:8000`.
+- Konfigurasi `.env` lokal: MySQL 8, locale `id`, URL `127.0.0.1:8000`.
 - Filament 4 panel `/admin` dengan brand dlhypnowrite, warna ungu, grup navigasi.
 - Bootstrap 5 + Bootstrap Icons melalui Vite, bukan CDN.
 - Design system di `resources/css/app.css`.
@@ -26,4 +26,4 @@ Menyiapkan fondasi aplikasi Laravel 12, database, panel admin, frontend Bootstra
 
 ## Catatan
 
-Lingkungan pengembangan memakai SQLite karena layanan PostgreSQL tidak tersedia. Produksi dikonfigurasi ke PostgreSQL melalui `.env`.
+Lingkungan pengembangan dan produksi memakai MySQL 8. Laragon menyediakan MySQL lokal; Docker Compose menyediakan service `mysql:8.0` untuk produksi.

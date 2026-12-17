@@ -70,16 +70,17 @@ services:
       - dlhw
 
   db:
-    image: postgres:16-alpine
+    image: mysql:8.0
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_DATABASE:-dlhypnowrite}
-      POSTGRES_USER: ${DB_USERNAME:-dlhypnowrite}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_DATABASE: ${DB_DATABASE:-dlhypnowrite}
+      MYSQL_USER: ${DB_USERNAME:-dlhypnowrite}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-secret}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - dbdata:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-dlhypnowrite} -d ${DB_DATABASE:-dlhypnowrite}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -96,7 +97,7 @@ services:
 
 volumes:
   storage:
-  pgdata:
+  dbdata:
   redisdata:
 
 networks:

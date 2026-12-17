@@ -2,7 +2,7 @@
 
 ## 1. Ringkasan
 
-Pengembangan lokal menggunakan SQLite di `database/database.sqlite`. Produksi menggunakan PostgreSQL 16 sesuai PRD. Skema dibuat melalui migration Laravel, sehingga perpindahan database tidak memerlukan perubahan kode.
+Pengembangan lokal dan produksi menggunakan **MySQL 8** dengan charset `utf8mb4` dan collation `utf8mb4_unicode_ci`. Skema dibuat melalui migration Laravel. Lingkungan pengujian memakai database terpisah `dlhypnowrite_test` (lihat `phpunit.xml`).
 
 ## 2. Tabel
 
@@ -130,22 +130,22 @@ php artisan db:seed
 php artisan schema:dump --prune   # opsional untuk snapshot produksi
 ```
 
-## 7. PostgreSQL Produksi
+## 7. MySQL Produksi
 
 ```dotenv
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=db
-DB_PORT=5432
+DB_PORT=3306
 DB_DATABASE=dlhypnowrite
 DB_USERNAME=dlhypnowrite
-DB_PASSWORD=secret
+DB_PASSWORD=<kata-sandi-kuat>
 ```
 
 Backup dan restore:
 
 ```bash
-docker compose exec -T db pg_dump -U dlhypnowrite dlhypnowrite > backup.sql
-docker compose exec -T db psql -U dlhypnowrite dlhypnowrite < backup.sql
+docker compose exec -T app sh -c 'mysqldump -h db -u "$DB_USERNAME" -p"$DB_PASSWORD" --single-transaction --routines --triggers "$DB_DATABASE"' > backup.sql
+docker compose exec -T app sh -c 'mysql -h db -u "$DB_USERNAME" -p"$DB_PASSWORD" "$DB_DATABASE"' < backup.sql
 ```
 
 Uji restore pada database terpisah sebelum dianggap berhasil.

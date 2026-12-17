@@ -8,7 +8,7 @@ Audit keamanan, validasi, regression, bug fixing, akses, backup.
 
 ## Implementasi saat ini
 
-Rate limit login, CSRF, security headers, CSP frontend (produksi), otorisasi relasi, file private, audit login/logout/gagal login, halaman audit log read-only, backup/restore terverifikasi checksum, 69 test, QA desktop/mobile, PWA offline, sanitasi formula pada ekspor.
+Rate limit login, CSRF, security headers, CSP frontend (produksi), otorisasi relasi, file private, audit login/logout/gagal login, halaman audit log read-only, backup/restore terverifikasi checksum, 86 test, QA desktop/mobile, PWA offline, sanitasi formula pada ekspor.
 
 ## Backlog / kekurangan
 

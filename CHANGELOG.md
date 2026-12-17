@@ -2,6 +2,45 @@
 
 Semua perubahan penting pada dlhypnowrite dicatat di sini.
 
+## [0.9.0] — 2026-12-17
+
+### Changed
+
+- Database aplikasi dipindahkan dari SQLite ke **MySQL 8** untuk lokal dan produksi.
+- `.env.example` memakai `DB_CONNECTION=mysql`; `.env.docker.example` memakai service `mysql:8.0` dengan `DB_ROOT_PASSWORD`.
+- Docker Compose mengganti PostgreSQL dengan MySQL 8 (`dbdata`, healthcheck `mysqladmin`), image PHP memakai `pdo_mysql` dan `mariadb-client`.
+- Backup/restore aplikasi mendukung MySQL melalui `mysqldump`/`mysql` dengan salinan pengaman `.sql` sebelum restore.
+- Seluruh test suite berjalan di database uji MySQL `dlhypnowrite_test`.
+- Dokumentasi database, deployment, keamanan, pengujian, dan sprint diperbarui ke MySQL.
+
+### Notes
+
+- Database lokal dibuat bersih dengan `migrate:fresh --seed`; data SQLite lama tidak disalin sesuai keputusan pengguna.
+- Docker tetap belum dapat dijalankan di mesin ini; verifikasi runtime tetap diperlukan di staging.
+- Total pengujian: 86 test (406 assertion).
+
+## [0.8.0] — 2026-12-17
+
+### Added
+
+- Ekspor proposal penelitian ke **PDF** (DomPDF) dan **DOCX** (PhpWord), termasuk metadata dan status review.
+- Halaman kelola mahasiswa per kelas: tambah via email/NIM, impor CSV, hapus keanggotaan; resource Filament **Enrollment**.
+- Rubrik penilaian berbobot 100%: kriteria, bobot, skor per kriteria, nilai akhir otomatis, rincian nilai mahasiswa, serta fallback skor tunggal.
+- Repositori dataset: unggah file, metadata, lisensi, akses privat/terbatas/publik, unduhan terotorisasi, hapus, dan audit unggah/unduh/hapus.
+- **Innovation Center**: CRUD inovasi dengan tahap ide/prototipe/tervalidasi/HKI dan nomor HKI.
+- **Peluang riset**: daftar hibah/kompetisi/seminar/workshop/CFP/beasiswa, tambah/edit, verifikasi sumber, tenggat, dan tautan sumber.
+- Pengujian baru: ekspor proposal, enrollment, rubrik, dataset, innovation/opportunity.
+
+### Changed
+
+- Total pengujian menjadi 86 test (406 assertion).
+
+### Known Limitations
+
+- Proposal builder belum memiliki lampiran file dan riwayat versi.
+- Rekap nilai dan ekspor nilai belum tersedia.
+- Web Push VAPID penuh, IndexedDB dua arah, 2FA, dan audit log immutable masih backlog.
+
 ## [0.7.0] — 2026-12-15
 
 ### Added

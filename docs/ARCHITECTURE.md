@@ -112,7 +112,7 @@ Halaman privat seperti dashboard, tugas, dan nilai **tidak** dimasukkan ke cache
 
 | Keputusan | Alasan | Konsekuensi |
 |---|---|---|
-| SQLite untuk lokal | Tidak memerlukan layanan database eksternal; cepat untuk pengujian | Perbedaan kecil dengan PostgreSQL perlu diuji di staging |
+| MySQL 8 untuk lokal dan produksi | Satu engine untuk pengembangan, pengujian, dan deployment; didukung Laragon dan container | Perlu layanan database aktif dan database uji terpisah |
 | Filament 4 | Panel admin cepat dibangun dan konsisten | Menambah dependensi Livewire/Tailwind |
 | Bootstrap untuk frontend | Ringan, stabil, mudah dipahami dosen/mahasiswa | Tidak berbagi komponen visual dengan Filament |
 | Role sederhana + relasi | Cukup untuk single-lecturer | Belum ada permission granular per record |

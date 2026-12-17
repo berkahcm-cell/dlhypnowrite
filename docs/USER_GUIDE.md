@@ -36,6 +36,22 @@ Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika 
 3. Isi status review dan catatan.
 4. Simpan. Riwayat aktivitas tercatat.
 
+### Mengelola Mahasiswa Kelas
+
+1. Buka mata kuliah, lalu klik **Kelola mahasiswa** pada kelas.
+2. Tambah satu mahasiswa menggunakan email atau NIM.
+3. Impor CSV: satu baris satu mahasiswa; cukup berisi email atau NIM. Baris header diabaikan.
+4. Gunakan tombol hapus untuk mengeluarkan mahasiswa dari kelas.
+5. Admin juga dapat mengelola data melalui panel admin → **Akademik → Enrollment**.
+
+### Menilai dengan Rubrik
+
+1. Buka tugas, lalu klik **Atur rubrik**.
+2. Tambahkan kriteria dan bobot hingga total 100%.
+3. Saat menilai, isi skor 0–100 untuk setiap kriteria; nilai akhir dihitung otomatis.
+4. Mahasiswa melihat rincian skor per kriteria bersama umpan balik.
+5. Jika total bobot belum 100%, penilaian tetap memakai skor tunggal.
+
 ### Mengelola Workshop & Seminar
 
 1. Buka panel admin → **Agenda & Seminar** → **Workshop & Seminar**.
@@ -59,6 +75,11 @@ Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika 
 3. Lampirkan file bila perlu.
 4. Klik **Kumpulkan tugas**. Versi baru tersimpan.
 5. Jika diminta revisi, perbarui dan kumpulkan ulang.
+
+### Melihat Rincian Rubrik
+
+- Jika dosen memakai rubrik, kartu **Umpan balik dosen** menampilkan nilai akhir dan rincian skor per kriteria beserta bobotnya.
+- Nilai akhir dihitung dari skor kriteria dan bobot yang ditetapkan dosen.
 
 ### Refleksi dan Portofolio
 
@@ -105,6 +126,10 @@ Buka `/login`, gunakan email dan kata sandi. Akun demo tersedia di README. Jika 
 - Lihat proyek penelitian yang melibatkan Anda.
 - Simpan referensi dengan sumber dan tanggal akses.
 - Catat publikasi sebagai draft.
+- Buka **Proposal penelitian** lalu unduh **PDF** atau **DOCX** dari halaman edit proposal.
+- **Repositori data**: unggah dataset maksimal 20 MB dengan akses privat, terbatas, atau publik; unduhan tercatat di audit log.
+- **Innovation Center**: catat ide, prototipe, inovasi tervalidasi, atau HKI.
+- **Peluang riset**: lihat hibah, kompetisi, seminar, workshop, call for papers, dan beasiswa; dosen dapat menambah dan memverifikasi sumber.
 
 ## 4. Administrator
 

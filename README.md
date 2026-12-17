@@ -6,7 +6,7 @@ Platform pembelajaran digital, hypno-literacy, menulis kreatif, penelitian, inov
 
 ## Ringkasan
 
-Repositori ini berisi implementasi awal **dlhypnowrite v2.1** dengan Laravel 12, Filament 4, Bootstrap 5, dan SQLite untuk pengembangan lokal (PostgreSQL untuk produksi). Fokus implementasi saat ini adalah fondasi aplikasi dan vertical slice yang dapat digunakan end-to-end:
+Repositori ini berisi implementasi awal **dlhypnowrite v2.1** dengan Laravel 12, Filament 4, Bootstrap 5, dan **MySQL 8** untuk pengembangan lokal maupun produksi. Fokus implementasi saat ini adalah fondasi aplikasi dan vertical slice yang dapat digunakan end-to-end:
 
 - Autentikasi dosen, mahasiswa, dan administrator teknis.
 - Dashboard berbeda per peran.
@@ -19,10 +19,15 @@ Repositori ini berisi implementasi awal **dlhypnowrite v2.1** dengan Laravel 12,
 - Backup terverifikasi: arsip ZIP database + storage, checksum SHA-256, verifikasi arsip, dan restore dengan konfirmasi eksplisit.
 - Foto profil: unggah/ganti/hapus foto JPG/PNG/WebP, tampil di topbar, sidebar, dashboard, diskusi, portofolio, dan panel admin.
 - Workshop & Seminar: agenda publik, detail acara, poster, pendaftaran peserta, kode tiket, batas kuota/deadline, mode online/offline/hybrid, dan halaman Agenda Saya.
+- Enrollment kelas: kelola mahasiswa per kelas, tambah berdasarkan email/NIM, impor CSV, dan pencabutan keanggotaan.
+- Rubrik penilaian berbobot: kriteria dan bobot 100%, skor per kriteria, nilai akhir otomatis, serta rincian nilai untuk mahasiswa.
+- Proposal Builder dengan ekspor PDF dan DOCX.
+- Repositori dataset: unggah file dengan kontrol akses privat/terbatas/publik dan audit unggah/unduh.
+- Innovation Center dan peluang riset: CRUD inovasi, informasi hibah/kompetisi/seminar, verifikasi sumber, dan tenggat.
 - Diskusi kelas, refleksi privat, dan portofolio.
 - Hypno-Literacy dengan empat audio demo dan riwayat pemutaran.
 - Research Idea Bank, proyek penelitian, referensi ilmiah, dan publikasi.
-- Research Proposal Builder 13 bagian dengan review dosen dan pengajuan.
+- Research Proposal Builder 13 bagian dengan review dosen, pengajuan, dan ekspor PDF/DOCX.
 - Panel admin Filament untuk pengguna, akademik, pembelajaran, dan riset.
 - PWA: manifest, service worker, halaman offline, instalasi, registrasi perangkat, dan log sinkronisasi.
 - Halaman publik: home, profil, program, galeri karya, panduan PWA, dan kontak.
@@ -47,13 +52,16 @@ Status rinci per modul ada di [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATIO
 
 ![Agenda workshop & seminar](docs/screenshots/37-agenda-public.png)
 
+![Enrollment kelas](docs/screenshots/43-enrollment.png)
+
+![Innovation Center](docs/screenshots/46-innovations.png)
+
 ## Persyaratan Lokal
 
-- PHP 8.2+ dengan ekstensi `pdo_sqlite`, `mbstring`, `intl`, `fileinfo`, `gd`, `zip`
+- PHP 8.2+ dengan ekstensi `pdo_mysql`, `mbstring`, `intl`, `fileinfo`, `gd`, `zip`
 - Composer 2
 - Node.js 20+ dan npm
-- SQLite untuk pengembangan lokal
-- PostgreSQL 16 untuk produksi
+- MySQL 8.0+ (Laragon menyediakan MySQL 8) untuk pengembangan lokal dan produksi
 
 > Catatan lingkungan Windows di repositori ini: PHP berjalan di Laragon/XAMPP pada `C:\laragon\www\drmimin`. Gunakan `php artisan` dan `composer` dari terminal biasa. Jika sandbox agen memblokir pemeriksaan izin Windows, jalankan perintah build dengan akses penuh.
 
@@ -63,15 +71,20 @@ Status rinci per modul ada di [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATIO
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+mysql -u root -e "CREATE DATABASE dlhypnowrite CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -e "CREATE DATABASE dlhypnowrite_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 ```
 
 Untuk pengembangan lokal, ubah `.env`:
 
 ```dotenv
 APP_URL=http://127.0.0.1:8000
-DB_CONNECTION=sqlite
-DB_DATABASE=/absolute/path/to/database/database.sqlite
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=dlhypnowrite
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
 Jalankan migrasi, data demo, dan aset:
@@ -91,7 +104,7 @@ Image Docker memiliki stage terpisah untuk aset Vite, dependensi Composer, Nginx
 
 ```bash
 cp .env.docker.example .env
-# isi APP_KEY, DB_PASSWORD, APP_URL, dan kredensial SMTP
+# isi APP_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, APP_URL, dan kredensial SMTP
 docker compose build
 docker compose up -d
 docker compose exec app php artisan migrate --force
@@ -118,7 +131,7 @@ Panel admin: `http://127.0.0.1:8000/admin` (dosen dan administrator).
 
 ```bash
 php artisan migrate:fresh --seed   # reset database lokal + data demo
-php artisan test                   # 69 automated tests
+php artisan test                   # 86 automated tests
 npm run build                      # aset Bootstrap + JS + PWA
 php artisan optimize:clear         # bersihkan cache
 php artisan notifications:send-deadline-reminders  # pengingat tenggat manual
@@ -171,8 +184,8 @@ resources/
 | Backend | Laravel 12 |
 | Admin | Filament 4 |
 | Frontend | Bootstrap 5 + Vite |
-| Database lokal | SQLite |
-| Database produksi | PostgreSQL 16 |
+| Database lokal | MySQL 8 |
+| Database produksi | MySQL 8 |
 | Auth | Laravel session authentication |
 | Otorisasi | Role middleware + pemeriksaan relasi kelas/proyek |
 | PWA | Web App Manifest + Service Worker |

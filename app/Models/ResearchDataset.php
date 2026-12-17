@@ -21,4 +21,22 @@ class ResearchDataset extends Model
     {
         return $this->belongsTo(ResearchProject::class, 'research_project_id');
     }
+
+    public function accessLabel(): string
+    {
+        return match ($this->access_level) {
+            'public' => 'Publik',
+            'restricted' => 'Terbatas',
+            default => 'Privat',
+        };
+    }
+
+    public function accessBadge(): string
+    {
+        return match ($this->access_level) {
+            'public' => 'success',
+            'restricted' => 'warning',
+            default => 'secondary',
+        };
+    }
 }

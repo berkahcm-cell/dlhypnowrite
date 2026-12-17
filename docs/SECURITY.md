@@ -67,7 +67,7 @@ Pengujian browser memastikan tidak ada pelanggaran CSP yang dilaporkan pada hala
 
 - `php artisan dlhw:backup` membuat arsip ZIP berisi database dan file storage, plus `manifest.json` dan checksum SHA-256.
 - `php artisan dlhw:restore <arsip> --check` memverifikasi arsip tanpa mengubah data.
-- `php artisan dlhw:restore <arsip> --force` memulihkan database dan storage; untuk SQLite dibuat salinan pengaman database sebelum penimpaan.
+- `php artisan dlhw:restore <arsip> --force` memulihkan database dan storage; untuk MySQL dibuat salinan pengaman `.sql` sebelum penimpaan (SQLite juga didukung untuk pengujian).
 - Backup harian dijadwalkan pukul 02.00 WIB.
 - Restore produksi harus dilakukan saat maintenance dan setelah backup terkini tersedia.
 
@@ -88,7 +88,7 @@ Pengujian browser memastikan tidak ada pelanggaran CSP yang dilaporkan pada hala
 | Audit log immutable | Sebagian | Kirim log ke storage append-only |
 | Push VAPID | Fondasi UI | Implementasi subscription penuh + queue (Sprint 29) |
 | Enkripsi file | Belum | Enkripsi at-rest untuk dataset sensitif |
-| Backup restore | Command + uji SQLite | Uji restore PostgreSQL di staging dan atur retensi/offsite |
+| Backup restore | Command + uji backup/verify MySQL | Uji restore MySQL penuh di staging dan atur retensi/offsite |
 | Rate limit upload | Belum | Tambahkan kuota per pengguna |
 
 ### Advisory dependensi pengembangan
@@ -105,7 +105,7 @@ Jangan membuka issue publik untuk kerentanan keamanan. Hubungi pengelola platfor
 - [ ] Set `APP_ENV=production`, `APP_DEBUG=false`.
 - [ ] Gunakan HTTPS dan HSTS.
 - [ ] Set `SESSION_SECURE_COOKIE=true`.
-- [ ] Konfigurasikan PostgreSQL dengan kredensial kuat.
+- [ ] Konfigurasikan MySQL dengan kredensial kuat dan `MYSQL_ROOT_PASSWORD` yang unik.
 - [ ] Batasi akses panel admin melalui VPN/IP allowlist bila memungkinkan.
 - [ ] Aktifkan backup harian dan uji restore.
 - [ ] Konfigurasikan queue worker dan scheduler.

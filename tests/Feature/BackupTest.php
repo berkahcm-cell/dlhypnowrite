@@ -16,6 +16,7 @@ class BackupTest extends TestCase
         $tempDir = storage_path('framework/testing/backup-'.uniqid());
         File::ensureDirectoryExists($tempDir);
         $databasePath = $tempDir.'/test.sqlite';
+        $originalConnection = config('database.default');
         $originalDatabase = config('database.connections.sqlite.database');
 
         $pdo = new \PDO('sqlite:'.$databasePath);
@@ -23,7 +24,10 @@ class BackupTest extends TestCase
         $pdo->exec("INSERT INTO notes (body) VALUES ('before-backup')");
         $pdo = null;
 
-        config(['database.connections.sqlite.database' => $databasePath]);
+        config([
+            'database.default' => 'sqlite',
+            'database.connections.sqlite.database' => $databasePath,
+        ]);
         $existingSafetyFiles = glob(storage_path('app/backups/pre-restore-*.sqlite')) ?: [];
 
         try {
@@ -59,7 +63,10 @@ class BackupTest extends TestCase
             $this->assertSame('before-backup', $pdo->query('SELECT body FROM notes')->fetchColumn());
             $pdo = null;
         } finally {
-            config(['database.connections.sqlite.database' => $originalDatabase]);
+            config([
+                'database.default' => $originalConnection,
+                'database.connections.sqlite.database' => $originalDatabase,
+            ]);
 
             foreach (glob(storage_path('app/backups/pre-restore-*.sqlite')) ?: [] as $file) {
                 if (! in_array($file, $existingSafetyFiles, true)) {

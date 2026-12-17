@@ -12,6 +12,9 @@
 <a class="side-link {{ request()->routeIs('research.ideas.*') ? 'active' : '' }}" href="{{ route('research.ideas.index') }}"><i class="bi bi-lightbulb"></i> Ide penelitian</a>
 <a class="side-link {{ request()->routeIs('research.proposals.*') ? 'active' : '' }}" href="{{ route('research.proposals.index') }}"><i class="bi bi-file-earmark-richtext"></i> Proposal penelitian</a>
 <a class="side-link {{ request()->routeIs('research.projects.*') ? 'active' : '' }}" href="{{ route('research.projects.index') }}"><i class="bi bi-diagram-3"></i> Proyek penelitian</a>
+<a class="side-link {{ request()->routeIs('research.datasets.*') ? 'active' : '' }}" href="{{ route('research.datasets.index') }}"><i class="bi bi-database"></i> Repositori data</a>
+<a class="side-link {{ request()->routeIs('research.innovations.*') ? 'active' : '' }}" href="{{ route('research.innovations.index') }}"><i class="bi bi-lightbulb"></i> Innovation Center</a>
+<a class="side-link {{ request()->routeIs('research.opportunities.*') ? 'active' : '' }}" href="{{ route('research.opportunities.index') }}"><i class="bi bi-trophy"></i> Peluang riset</a>
 <a class="side-link {{ request()->routeIs('research.references.*') ? 'active' : '' }}" href="{{ route('research.references.index') }}"><i class="bi bi-bookmarks"></i> Referensi ilmiah</a>
 <a class="side-link {{ request()->routeIs('research.publications.*') ? 'active' : '' }}" href="{{ route('research.publications.index') }}"><i class="bi bi-file-earmark-text"></i> Publikasi</a>
 

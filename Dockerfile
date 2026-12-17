@@ -21,8 +21,7 @@ COPY --from=assets /app/public /var/www/html/public
 FROM php:8.3-fpm-alpine AS app
 
 RUN apk add --no-cache \
-        postgresql-dev \
-        postgresql-client \
+        mariadb-client \
         libzip-dev \
         icu-dev \
         oniguruma-dev \
@@ -32,7 +31,7 @@ RUN apk add --no-cache \
         libwebp-dev \
         $PHPIZE_DEPS \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install pdo_pgsql pgsql zip intl mbstring opcache gd \
+    && docker-php-ext-install pdo_mysql zip intl mbstring opcache gd \
     && apk del $PHPIZE_DEPS
 
 WORKDIR /var/www/html

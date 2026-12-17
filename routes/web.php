@@ -20,6 +20,9 @@ use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ReflectionController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResearchIdeaController;
+use App\Http\Controllers\ResearchInnovationController;
+use App\Http\Controllers\ResearchOpportunityController;
+use App\Http\Controllers\ResearchDatasetController;
 use App\Http\Controllers\ResearchProjectController;
 use App\Http\Controllers\ResearchProposalController;
 use App\Http\Controllers\RubricController;
@@ -117,6 +120,22 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         Route::get('/publications', [ResearchPublicationController::class, 'index'])->name('publications.index');
         Route::post('/publications', [ResearchPublicationController::class, 'store'])->name('publications.store');
+
+        Route::get('/datasets', [ResearchDatasetController::class, 'index'])->name('datasets.index');
+        Route::post('/datasets', [ResearchDatasetController::class, 'store'])->name('datasets.store');
+        Route::get('/datasets/{dataset}/download', [ResearchDatasetController::class, 'download'])->name('datasets.download');
+        Route::delete('/datasets/{dataset}', [ResearchDatasetController::class, 'destroy'])->name('datasets.destroy');
+
+        Route::get('/innovations', [ResearchInnovationController::class, 'index'])->name('innovations.index');
+        Route::post('/innovations', [ResearchInnovationController::class, 'store'])->name('innovations.store');
+        Route::put('/innovations/{innovation}', [ResearchInnovationController::class, 'update'])->name('innovations.update');
+        Route::delete('/innovations/{innovation}', [ResearchInnovationController::class, 'destroy'])->name('innovations.destroy');
+
+        Route::get('/opportunities', [ResearchOpportunityController::class, 'index'])->name('opportunities.index');
+        Route::post('/opportunities', [ResearchOpportunityController::class, 'store'])->name('opportunities.store');
+        Route::put('/opportunities/{opportunity}', [ResearchOpportunityController::class, 'update'])->name('opportunities.update');
+        Route::delete('/opportunities/{opportunity}', [ResearchOpportunityController::class, 'destroy'])->name('opportunities.destroy');
+        Route::post('/opportunities/{opportunity}/verify', [ResearchOpportunityController::class, 'verify'])->name('opportunities.verify');
     });
 
     Route::get('/pwa', [PwaController::class, 'index'])->name('pwa.index');

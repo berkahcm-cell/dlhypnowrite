@@ -16,4 +16,24 @@ class ResearchInnovation extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            'prototype' => 'Prototipe',
+            'validated' => 'Tervalidasi',
+            'hki' => 'HKI',
+            default => 'Ide',
+        };
+    }
+
+    public function statusBadge(): string
+    {
+        return match ($this->status) {
+            'prototype' => 'info',
+            'validated' => 'success',
+            'hki' => 'warning',
+            default => 'secondary',
+        };
+    }
 }

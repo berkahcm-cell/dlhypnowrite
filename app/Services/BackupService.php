@@ -51,6 +51,13 @@ class BackupService
                 $manifest['database_entry'] = $databaseEntry;
                 $manifest['database_sha256'] = hash_file('sha256', $databasePath);
                 $manifest['database_size'] = filesize($databasePath);
+            } elseif ($connection === 'mysql') {
+                $databaseEntry = 'database/mysql.sql';
+                $sql = $this->dumpMysql();
+                $zip->addFromString($databaseEntry, $sql);
+                $manifest['database_entry'] = $databaseEntry;
+                $manifest['database_sha256'] = hash('sha256', $sql);
+                $manifest['database_size'] = strlen($sql);
             } elseif ($connection === 'pgsql') {
                 $databaseEntry = 'database/postgres.sql';
                 $sql = $this->dumpPostgres();
@@ -209,6 +216,17 @@ class BackupService
                 }
 
                 File::move($temporaryTarget, $target);
+            } elseif ($connection === 'mysql') {
+                File::ensureDirectoryExists(storage_path('app/backups'), 0775);
+                $safetyBackup = storage_path('app/backups/pre-restore-'.now()->format('Ymd-His').'.sql');
+
+                try {
+                    file_put_contents($safetyBackup, $this->dumpMysql());
+                } catch (\Throwable) {
+                    $safetyBackup = null;
+                }
+
+                $this->restoreMysql($databaseContent);
             } elseif ($connection === 'pgsql') {
                 $this->restorePostgres($databaseContent);
             } else {
@@ -292,6 +310,61 @@ class BackupService
     {
         return [
             'PGPASSWORD' => $password,
+            'PATH' => getenv('PATH') ?: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
+        ];
+    }
+
+    private function dumpMysql(): string
+    {
+        $connection = config('database.connections.mysql');
+        $process = new Process([
+            $connection['dump_binary_path'] ?? 'mysqldump',
+            '-h', (string) $connection['host'],
+            '-P', (string) $connection['port'],
+            '-u', (string) $connection['username'],
+            '--single-transaction',
+            '--routines',
+            '--triggers',
+            '--no-tablespaces',
+            '--default-character-set=utf8mb4',
+            (string) $connection['database'],
+        ], null, $this->mysqlEnvironment((string) $connection['password']));
+
+        $process->setTimeout(300);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            throw new RuntimeException('mysqldump gagal: '.trim($process->getErrorOutput()));
+        }
+
+        return $process->getOutput();
+    }
+
+    private function restoreMysql(string $sql): void
+    {
+        $connection = config('database.connections.mysql');
+        $process = new Process([
+            $connection['restore_binary_path'] ?? 'mysql',
+            '-h', (string) $connection['host'],
+            '-P', (string) $connection['port'],
+            '-u', (string) $connection['username'],
+            '--default-character-set=utf8mb4',
+            (string) $connection['database'],
+        ], null, $this->mysqlEnvironment((string) $connection['password']));
+
+        $process->setTimeout(600);
+        $process->setInput($sql);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            throw new RuntimeException('mysql restore gagal: '.trim($process->getErrorOutput()));
+        }
+    }
+
+    private function mysqlEnvironment(string $password): array
+    {
+        return [
+            'MYSQL_PWD' => $password,
             'PATH' => getenv('PATH') ?: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
         ];
     }

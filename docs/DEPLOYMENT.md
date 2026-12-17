@@ -4,7 +4,7 @@
 
 - VPS Linux dengan Docker Engine dan Docker Compose.
 - Domain dan sertifikat TLS (Let's Encrypt).
-- PostgreSQL 16 (disarankan layanan terkelola atau container dengan backup).
+- MySQL 8.0 (container `mysql:8.0` disediakan di Docker Compose; disarankan backup rutin).
 - Akses SSH dan penyimpanan persisten untuk `storage`.
 
 ## 2. Environment Produksi
@@ -21,12 +21,13 @@ TRUSTED_PROXIES=*
 WEB_BIND=127.0.0.1
 WEB_PORT=8080
 
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=db
-DB_PORT=5432
+DB_PORT=3306
 DB_DATABASE=dlhypnowrite
 DB_USERNAME=dlhypnowrite
 DB_PASSWORD=<kata-sandi-kuat>
+DB_ROOT_PASSWORD=<kata-sandi-root-kuat>
 
 SESSION_DRIVER=database
 SESSION_SECURE_COOKIE=true
@@ -120,14 +121,14 @@ Backup manual database dan storage:
 
 ```bash
 mkdir -p backups
-docker compose exec -T db pg_dump -U dlhypnowrite dlhypnowrite | gzip > backups/db-$(date +%F).sql.gz
+docker compose exec -T app sh -c 'mysqldump -h db -u "$DB_USERNAME" -p"$DB_PASSWORD" --single-transaction --routines --triggers --no-tablespaces "$DB_DATABASE"' | gzip > backups/db-$(date +%F).sql.gz
 docker compose exec -T app tar czf - storage/app > backups/storage-$(date +%F).tar.gz
 ```
 
 Simpan backup di lokasi terpisah dari server. Uji restore database manual:
 
 ```bash
-gunzip -c backups/db-2026-12-14.sql.gz | docker compose exec -T db psql -U dlhypnowrite dlhypnowrite
+gunzip -c backups/db-2026-12-14.sql.gz | docker compose exec -T app sh -c 'mysql -h db -u "$DB_USERNAME" -p"$DB_PASSWORD" "$DB_DATABASE"'
 ```
 
 ## 7. Health Check dan Monitoring
