@@ -106,6 +106,20 @@ class ResearchProposalTest extends TestCase
         ]);
     }
 
+    public function test_proposal_can_be_exported_as_pdf_and_docx(): void
+    {
+        $student = User::where('email', 'alya@dlhypnowrite.test')->firstOrFail();
+        $proposal = $this->makeProposal($student);
+
+        foreach (['pdf' => 'application/pdf', 'docx' => 'wordprocessingml'] as $format => $contentType) {
+            $response = $this->actingAs($student)
+                ->get(route('research.proposals.export', [$proposal, $format]));
+
+            $response->assertOk();
+            $this->assertStringContainsString($contentType, (string) $response->headers->get('content-type'));
+        }
+    }
+
     private function makeProposal(User $student): ResearchProposal
     {
         $proposal = ResearchProposal::create([

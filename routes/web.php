@@ -7,6 +7,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscussionController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HypnoLiteracyController;
 use App\Http\Controllers\MaterialController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResearchIdeaController;
 use App\Http\Controllers\ResearchProjectController;
 use App\Http\Controllers\ResearchProposalController;
+use App\Http\Controllers\RubricController;
 use App\Http\Controllers\ResearchPublicationController;
 use App\Http\Controllers\ResearchReferenceController;
 use App\Http\Controllers\SubmissionController;
@@ -52,12 +54,19 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
     Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+    Route::get('/classes/{class}/students', [EnrollmentController::class, 'index'])->name('classes.students.index');
+    Route::post('/classes/{class}/students', [EnrollmentController::class, 'store'])->name('classes.students.store');
+    Route::post('/classes/{class}/students/import', [EnrollmentController::class, 'import'])->name('classes.students.import');
+    Route::delete('/classes/{class}/students/{enrollment}', [EnrollmentController::class, 'destroy'])->name('classes.students.destroy');
     Route::get('/materials/{material}', [MaterialController::class, 'show'])->name('materials.show');
     Route::get('/materials/{material}/download', [MaterialController::class, 'download'])->name('materials.download');
 
     Route::get('/assignments/{assignment}', [AssignmentController::class, 'show'])->name('assignments.show');
     Route::post('/assignments/{assignment}/submit', [SubmissionController::class, 'store'])->name('submissions.store');
     Route::post('/submissions/{submission}/grade', [SubmissionController::class, 'grade'])->name('submissions.grade');
+    Route::get('/assignments/{assignment}/rubric', [RubricController::class, 'index'])->name('assignments.rubric.index');
+    Route::post('/assignments/{assignment}/rubric/criteria', [RubricController::class, 'store'])->name('assignments.rubric.store');
+    Route::delete('/assignments/{assignment}/rubric/criteria/{criterion}', [RubricController::class, 'destroy'])->name('assignments.rubric.destroy');
 
     Route::get('/discussions/{topic}', [DiscussionController::class, 'show'])->name('discussions.show');
     Route::post('/discussions', [DiscussionController::class, 'store'])->name('discussions.store');
@@ -101,6 +110,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/proposals/{proposal}/edit', [ResearchProposalController::class, 'edit'])->name('proposals.edit');
         Route::put('/proposals/{proposal}', [ResearchProposalController::class, 'update'])->name('proposals.update');
         Route::post('/proposals/{proposal}/review', [ResearchProposalController::class, 'review'])->name('proposals.review');
+        Route::get('/proposals/{proposal}/export/{format}', [ResearchProposalController::class, 'export'])->name('proposals.export');
 
         Route::get('/references', [ResearchReferenceController::class, 'index'])->name('references.index');
         Route::post('/references', [ResearchReferenceController::class, 'store'])->name('references.store');

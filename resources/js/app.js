@@ -218,3 +218,29 @@ if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.
     document.body.classList.add('pwa-standalone');
     document.cookie = 'pwa_mode=standalone; path=/; max-age=31536000; SameSite=Lax';
 }
+
+const updateRubricPreview = (form) => {
+    const target = form?.querySelector('[data-rubric-total]');
+    if (!target) return;
+
+    const maxScore = Number(form.querySelector('[data-rubric-max]')?.dataset.rubricMax || 100);
+    let weighted = 0;
+
+    form.querySelectorAll('.rubric-score').forEach((input) => {
+        weighted += (Number(input.value) || 0) * (Number(input.dataset.weight) || 0) / 100;
+    });
+
+    target.textContent = (weighted * maxScore / 100).toFixed(2);
+};
+
+document.addEventListener('input', (event) => {
+    if (event.target.matches('.rubric-score')) {
+        updateRubricPreview(event.target.closest('form'));
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('form').forEach((form) => {
+        if (form.querySelector('.rubric-score')) updateRubricPreview(form);
+    });
+});

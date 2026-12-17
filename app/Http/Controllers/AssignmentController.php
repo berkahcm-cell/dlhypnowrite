@@ -23,19 +23,27 @@ class AssignmentController extends Controller
         if ($user->isStudent()) {
             $submission = Submission::where('assignment_id', $assignment->id)
                 ->where('user_id', $user->id)
-                ->with('versions')
+                ->with(['versions', 'assessmentDetails.criterion'])
                 ->first();
         } else {
             $submissions = Submission::where('assignment_id', $assignment->id)
-                ->with('student')
+                ->with(['student', 'assessmentDetails.criterion'])
                 ->orderByDesc('submitted_at')
                 ->get();
         }
 
+        $assignment->load(['classRoom.course', 'rubric.criteria']);
+        $rubric = $assignment->rubric;
+        $rubricReady = $rubric !== null
+            && $rubric->criteria->isNotEmpty()
+            && (int) $rubric->criteria->sum('weight') === 100;
+
         return view('assignments.show', [
-            'assignment' => $assignment->load('classRoom.course'),
+            'assignment' => $assignment,
             'submission' => $submission,
             'submissions' => $submissions,
+            'rubric' => $rubric,
+            'rubricReady' => $rubricReady,
         ]);
     }
 }

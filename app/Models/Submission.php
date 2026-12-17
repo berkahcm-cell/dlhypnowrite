@@ -44,6 +44,11 @@ class Submission extends Model
         return $this->hasMany(SubmissionVersion::class);
     }
 
+    public function assessmentDetails(): HasMany
+    {
+        return $this->hasMany(AssessmentDetail::class);
+    }
+
     public function isGraded(): bool
     {
         return $this->status === SubmissionStatus::Graded;

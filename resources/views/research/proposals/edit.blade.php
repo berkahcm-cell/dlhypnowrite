@@ -83,6 +83,11 @@
                     <div class="fw-bold small mb-1">Catatan review</div>
                     <div class="small text-muted-2">{{ $proposal->review_notes }}</div>
                 @endif
+                <hr>
+                <div class="d-grid gap-2">
+                    <a href="{{ route('research.proposals.export', [$proposal, 'pdf']) }}" class="btn btn-soft btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i>Unduh PDF</a>
+                    <a href="{{ route('research.proposals.export', [$proposal, 'docx']) }}" class="btn btn-soft btn-sm"><i class="bi bi-file-earmark-word me-1"></i>Unduh DOCX</a>
+                </div>
             </div>
         </div>
 

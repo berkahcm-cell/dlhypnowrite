@@ -6,6 +6,7 @@ use App\Models\ResearchActivityLog;
 use App\Models\ResearchIdea;
 use App\Models\ResearchProposal;
 use App\Models\ResearchProposalSection;
+use App\Services\ProposalExportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -184,6 +185,21 @@ class ResearchProposalController extends Controller
         ]);
 
         return back()->with('status', 'Review proposal berhasil disimpan.');
+    }
+
+    public function export(
+        Request $request,
+        ResearchProposal $proposal,
+        string $format,
+        ProposalExportService $exporter,
+    ): \Symfony\Component\HttpFoundation\Response {
+        $this->authorizeView($request, $proposal);
+        abort_unless(in_array($format, ['pdf', 'docx'], true), 404);
+
+        return match ($format) {
+            'pdf' => $exporter->pdf($proposal),
+            'docx' => $exporter->docx($proposal),
+        };
     }
 
     private function authorizeView(Request $request, ResearchProposal $proposal): void

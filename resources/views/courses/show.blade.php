@@ -115,6 +115,9 @@
                             <span class="badge badge-soft">{{ $class->students_count }} mhs</span>
                         </div>
                         @if($class->room)<div class="text-muted-2 mt-2" style="font-size:.72rem;"><i class="bi bi-geo-alt me-1"></i>{{ $class->room }}</div>@endif
+                        @if(auth()->user()->isLecturer() || auth()->user()->isAdmin())
+                            <a href="{{ route('classes.students.index', $class) }}" class="btn btn-soft btn-sm w-100 mt-2"><i class="bi bi-people me-1"></i>Kelola mahasiswa</a>
+                        @endif
                     </div>
                 @endforeach
             </div>

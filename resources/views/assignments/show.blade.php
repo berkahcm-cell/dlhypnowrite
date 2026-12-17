@@ -26,7 +26,12 @@
                             <span class="badge badge-gold">Tenggat {{ $assignment->due_at->diffForHumans() }}</span>
                         @endif
                     </div>
-                    <div class="text-muted-2 small"><i class="bi bi-clock me-1"></i>{{ $assignment->due_at->translatedFormat('d F Y, H:i') }} WIB</div>
+                    <div class="text-end">
+                        <div class="text-muted-2 small"><i class="bi bi-clock me-1"></i>{{ $assignment->due_at->translatedFormat('d F Y, H:i') }} WIB</div>
+                        @if(! auth()->user()->isStudent())
+                            <a href="{{ route('assignments.rubric.index', $assignment) }}" class="btn btn-soft btn-sm mt-2"><i class="bi bi-list-check me-1"></i>{{ $rubricReady ? 'Edit rubrik' : 'Atur rubrik' }}</a>
+                        @endif
+                    </div>
                 </div>
                 <h1 class="h3 fw-bold mb-3" style="letter-spacing:-.03em;">{{ $assignment->title }}</h1>
                 <div class="prose">{!! nl2br(e($assignment->instructions)) !!}</div>
@@ -48,6 +53,17 @@
                             @if($submission->score !== null)<span class="badge text-bg-success fs-6">{{ rtrim(rtrim($submission->score, '0'), '.') }} / {{ rtrim(rtrim($assignment->max_score, '0'), '.') }}</span>@endif
                         </div>
                         <div class="text-muted-2 small">{{ $submission->feedback }}</div>
+                        @if($submission->assessmentDetails->isNotEmpty())
+                            <div class="mt-3 pt-3 border-top">
+                                <div class="fw-bold small mb-2">Rincian rubrik</div>
+                                @foreach($submission->assessmentDetails as $detail)
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span>{{ $detail->criterion?->name }} <span class="text-muted-2">({{ $detail->criterion?->weight }}%)</span></span>
+                                        <span class="fw-semibold">{{ rtrim(rtrim($detail->score, '0'), '.') }}/100</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
                         @if($submission->status === \App\Enums\SubmissionStatus::RevisionRequested)
                             <div class="alert alert-warning border-0 rounded-3 small mt-3 mb-0"><i class="bi bi-arrow-repeat me-1"></i>Dosen meminta revisi. Perbarui tulisan Anda dan kumpulkan kembali.</div>
                         @endif
@@ -188,7 +204,24 @@
                             @csrf
                             <div class="modal-body">
                                 <div class="p-2 rounded-3 small text-muted-2 mb-3" style="background:#f8f7fc; max-height:120px; overflow:auto;">{{ $item->content }}</div>
-                                <div class="mb-3"><label class="form-label">Nilai (0–{{ rtrim(rtrim($assignment->max_score,'0'),'.') }})</label><input type="number" name="score" class="form-control" min="0" max="{{ $assignment->max_score }}" step="0.01" value="{{ old('score', $item->score) }}" required></div>
+                                @if($rubricReady)
+                                    <div class="alert alert-light border-0 rounded-3 small mb-3"><i class="bi bi-list-check me-1 text-purple"></i>Rubrik aktif. Beri skor 0–100 untuk setiap kriteria; nilai akhir dihitung otomatis.</div>
+                                    @foreach($rubric->criteria as $criterion)
+                                        <div class="mb-3">
+                                            <label class="form-label d-flex justify-content-between" for="criterion-{{ $item->id }}-{{ $criterion->id }}">
+                                                <span>{{ $criterion->name }}</span><span class="badge badge-soft">{{ $criterion->weight }}%</span>
+                                            </label>
+                                            @if($criterion->description)<div class="text-muted-2 small mb-1">{{ $criterion->description }}</div>@endif
+                                            <input type="number" id="criterion-{{ $item->id }}-{{ $criterion->id }}" name="criteria_scores[{{ $criterion->id }}]" class="form-control rubric-score" data-weight="{{ $criterion->weight }}" min="0" max="100" step="0.01" value="{{ old('criteria_scores.'.$criterion->id, $item->assessmentDetails->firstWhere('rubric_criterion_id', $criterion->id)?->score) }}" required>
+                                        </div>
+                                    @endforeach
+                                    <div class="p-2 rounded-3 text-center small mb-3" style="background:#f5f3ff;" data-rubric-max="{{ $assignment->max_score }}">Nilai akhir pratinjau: <strong data-rubric-total>—</strong> / {{ rtrim(rtrim($assignment->max_score, '0'), '.') }}</div>
+                                @else
+                                    @if($rubric && $rubric->criteria->isNotEmpty())
+                                        <div class="alert alert-warning border-0 rounded-3 small mb-3"><i class="bi bi-exclamation-triangle me-1"></i>Total bobot rubrik belum 100%, sehingga penilaian memakai skor tunggal. <a href="{{ route('assignments.rubric.index', $assignment) }}" class="fw-semibold">Lengkapi rubrik</a>.</div>
+                                    @endif
+                                    <div class="mb-3"><label class="form-label">Nilai (0–{{ rtrim(rtrim($assignment->max_score,'0'),'.') }})</label><input type="number" name="score" class="form-control" min="0" max="{{ $assignment->max_score }}" step="0.01" value="{{ old('score', $item->score) }}" required></div>
+                                @endif
                                 <div class="mb-3"><label class="form-label">Umpan balik</label><textarea name="feedback" class="form-control" rows="4" required>{{ old('feedback', $item->feedback) }}</textarea></div>
                                 <div class="form-check"><input class="form-check-input" type="checkbox" name="request_revision" value="1" id="revision-{{ $item->id }}"><label class="form-check-label small" for="revision-{{ $item->id }}">Minta mahasiswa merevisi karya</label></div>
                             </div>

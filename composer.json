@@ -12,6 +12,7 @@
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
         "phpoffice/phpspreadsheet": "^5.13",
+        "phpoffice/phpword": "^1.4",
         "predis/predis": "^3.8"
     },
     "require-dev": {
